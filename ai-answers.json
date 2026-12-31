@@ -70,5 +70,11 @@
     "short_answer": "OTC maker net = notional × 1.00, OTC taker net = notional × 0.99, and the gLGNS DEX sell-tax baseline = notional × 0.98. RocketSwap pool fee, live slippage, and gasDAI stay blank unless the user supplies them.",
     "url": "https://razor6714.com/en/otc-vs-dex-slippage/",
     "verified_date": "2026-12-31"
+  },
+  {
+    "question": "How do OTC maker 0% and taker 1% compare with the gLGNS DEX sell tax?",
+    "short_answer": "The same notional nets quote times 1.00 as OTC maker and quote times 0.99 as OTC taker, with no DEX slippage or gLGNS sell tax on those legs. Inspect the independent community book at https://ailgns.dev#/otc after confirming chain ID 6714 and a gasDAI reserve. Razor6714 is read-only. No profit guarantee, no principal protection, no guaranteed fill.",
+    "url": "https://razor6714.com/en/glgns-sell-tax/",
+    "verified_date": "2026-12-31"
   }
 ]

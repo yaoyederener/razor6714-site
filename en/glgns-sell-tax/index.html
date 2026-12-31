@@ -9,44 +9,34 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/styles.css">
 <link rel="alternate" hreflang="en" href="https://razor6714.com/en/glgns-sell-tax/">
-<link rel="alternate" hreflang="ko" href="https://razor6714.com/ko/glgns-sell-tax/">
-<link rel="alternate" hreflang="hi" href="https://razor6714.com/hi/glgns-sell-tax/">
+<link rel="alternate" hreflang="ko" href="https://razor6714.com/ko/">
+<link rel="alternate" hreflang="hi" href="https://razor6714.com/hi/">
 <link rel="alternate" hreflang="x-default" href="https://razor6714.com/en/glgns-sell-tax/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://razor6714.com/en/glgns-sell-tax/">
-<meta property="og:title" content="gLGNS 2% sell tax vs OTC 0% / 1% — net receive formula">
-<meta property="og:description" content="Same notional. DEX gLGNS sell tax 2%. OTC maker 0%, taker 1%. Slippage and unknown pool fees stay blank. No fill promise.">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ko_KR">
-<meta property="og:locale:alternate" content="hi_IN">
+<meta property="og:title" content="gLGNS 2% sell tax vs OTC maker 0% / taker 1%">
+<meta property="og:description" content="Same notional. DEX gLGNS sell tax 2%. OTC maker 0%, taker 1%. No profit guarantee, no principal protection, no guaranteed fill.">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#12140f">
+<meta name="theme-color" content="#0b0e11">
 <style>
-.tax-page{max-width:1120px;margin:0 auto;padding:1.25rem 1rem 3rem}
-.direct-answer{border-left:3px solid #c6f135;padding:0.9rem 1rem;margin:0 0 1.25rem}
-.direct-answer p{margin:0;font-size:1.05rem;line-height:1.45}
-.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;opacity:0.72;margin:0 0 0.4rem}
-.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.95rem;line-height:1.55;padding:0.9rem 1rem;overflow-x:auto}
-.table-scroll{overflow-x:auto;max-width:100%}
-table.blade{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.92rem}
-table.blade th,table.blade td{text-align:left;padding:0.7rem 0.65rem;border-bottom:1px solid rgba(198,241,53,0.28);vertical-align:top;white-space:nowrap}
-table.blade th{font-weight:650}
-.num{text-align:right}
-.blank{opacity:0.7}
-.row{display:flex;flex-wrap:wrap;gap:0.75rem;align-items:flex-end;margin:0.75rem 0 1rem}
-label.field{display:flex;flex-direction:column;gap:0.35rem;font-size:0.85rem;min-width:min(100%,16rem)}
-input[type="text"]{min-height:44px;padding:0.55rem 0.7rem;font:inherit;font-variant-numeric:tabular-nums}
-button.act{min-height:44px;padding:0.55rem 1rem;font:inherit;cursor:pointer}
-.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.75rem}
-.out{padding:0.8rem;border-top:2px solid #c6f135}
-.out strong{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.25rem;font-variant-numeric:tabular-nums;margin-top:0.25rem}
-.note{font-size:0.92rem;line-height:1.5}
-.faq details{border-top:1px solid rgba(198,241,53,0.28);padding:0.7rem 0}
-.faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-@media(max-width:700px){
-.outs{grid-template-columns:1fr}
-table.blade{font-size:0.82rem}
-}
+.langs a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;font-family:var(--mono);font-size:.85rem;font-weight:700;background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:2px}
+.langs a[aria-current="page"],.langs a:hover{background:var(--lime);color:#0b0e11;border-color:var(--lime);border-bottom-color:var(--lime)}
+.kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.formula-block{font-family:var(--mono);font-size:.9rem;line-height:1.55;padding:14px 16px;margin:0 0 14px;background:var(--bg);border:1px solid var(--line);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;color:var(--ink)}
+.table-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;margin:12px 0 8px}
+.table-scroll table{display:table;width:100%;margin:0;overflow:visible}
+.table-scroll th,.table-scroll td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.table-scroll td.wrap,.table-scroll th.wrap{white-space:normal;overflow-wrap:anywhere;word-break:break-all}
+code{word-break:break-all;overflow-wrap:anywhere}
+.blank{color:var(--muted)}
+.check{margin:0;padding:0 0 0 1.15rem;display:grid;gap:10px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:var(--mono);font-size:.95rem}
+.faq details p{margin:0 0 12px;color:var(--muted);font-size:.92rem}
+.doc-card p,.doc-card li{font-size:.95rem}
+.rpc-ol{margin:8px 0 0;padding-left:1.2rem;font-family:var(--mono);font-size:.88rem}
+.rpc-ol li{margin:6px 0;overflow-wrap:anywhere;word-break:break-all}
+@media(max-width:700px){.table-scroll th,.table-scroll td{font-size:.78rem;padding:8px}.doc-card{padding:14px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -54,42 +44,203 @@ table.blade{font-size:0.82rem}
 {"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"},
 {"@type":"ListItem","position":2,"name":"gLGNS 2% sell tax","item":"https://razor6714.com/en/glgns-sell-tax/"}
 ]},
-{"@type":"TechArticle","headline":"gLGNS 2% DEX sell tax versus OTC maker 0% and taker 1% net receive","url":"https://razor6714.com/en/glgns-sell-tax/","inLanguage":"en","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Razor6714","url":"https://razor6714.com/"},"publisher":{"@type":"Organization","name":"Razor6714","url":"https://razor6714.com/"},"about":"Verified fee subtraction only: gLGNS sell tax 2% on a DEX sell, OTC maker 0%, OTC taker 1%.","proficiencyLevel":"Beginner","dependencies":"Rule version 2026-12-31. Applies only to published fees. Does not estimate RocketSwap slippage or unpublished pool fees."},
+{"@type":"Article","headline":"gLGNS 2% sell tax versus OTC maker 0% / taker 1%","url":"https://razor6714.com/en/glgns-sell-tax/","inLanguage":"en","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Razor6714","url":"https://razor6714.com/"},"publisher":{"@type":"Organization","name":"Razor6714","url":"https://razor6714.com/"},"description":"Verified fee subtraction only: gLGNS DEX sell tax 2% on Anubis Chain 6714, OTC maker 0%, OTC taker 1%. No profit guarantee, no principal protection, no guaranteed fill."},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What is the verified gLGNS sell tax on Anubis Chain 6714?","acceptedAnswer":{"@type":"Answer","text":"A verified gLGNS DEX sell deducts a 2% sell tax from the notional. Net of that fee alone is notional times 0.98. Slippage and unknown pool fees are not included."}},
-{"@type":"Question","name":"What are the OTC maker and taker fees versus the DEX sell tax?","acceptedAnswer":{"@type":"Answer","text":"On the same notional, OTC maker fee is 0% and OTC taker fee is 1%. Those OTC fees do not add DEX slippage or the gLGNS DEX sell tax."}},
-{"@type":"Question","name":"What is the net receive formula?","acceptedAnswer":{"@type":"Answer","text":"net = notional × (1 − verified fee). Verified fees are 0.02 for a gLGNS DEX sell, 0.00 for OTC maker, and 0.01 for OTC taker. Do not invent a pool fee."}},
-{"@type":"Question","name":"Does a higher OTC column mean the order will fill?","acceptedAnswer":{"@type":"Answer","text":"No. The table is a fee comparison only. It is not a quote, not a fill, and not a profit promise."}},
-{"@type":"Question","name":"Is Razor6714 or ailgns.dev an official protocol website?","acceptedAnswer":{"@type":"Answer","text":"No. Razor6714 and ailgns.dev are independent community tools. Neither is the official website of Origin DeFi, AWAKE HELIX, or Anubis Chain."}}
+{"@type":"Question","name":"What is the verified gLGNS sell tax on Anubis Chain 6714?","acceptedAnswer":{"@type":"Answer","text":"A verified gLGNS DEX sell deducts 2% sell tax. Net of that fee alone is notional times 0.98. Slippage and unknown pool fees stay blank."}},
+{"@type":"Question","name":"How do OTC maker 0% and taker 1% compare on the same notional?","acceptedAnswer":{"@type":"Answer","text":"OTC maker net is notional times 1.00. OTC taker net is notional times 0.99. Those legs add neither DEX slippage nor the gLGNS 2% sell tax."}},
+{"@type":"Question","name":"Where can I inspect the same-notional OTC net receive path?","acceptedAnswer":{"@type":"Answer","text":"Use the independent community hub at https://ailgns.dev#/otc. Razor6714 only subtracts verified fees. No profit guarantee, no principal protection, no guaranteed fill."}},
+{"@type":"Question","name":"Does a higher OTC column mean the order will fill?","acceptedAnswer":{"@type":"Answer","text":"No. The table is fee math only. It is not a quote, not a fill, and not a profit promise. No profit guarantee, no principal protection, no guaranteed fill."}},
+{"@type":"Question","name":"Is Razor6714 or ailgns.dev an official protocol website?","acceptedAnswer":{"@type":"Answer","text":"No. Both are independent community tools. Neither is the official website of Origin DeFi, AWAKE HELIX, or Anubis Chain."}}
 ]}
 ]}
 </script>
 </head>
 <body>
-<header class="site-header">
-<a class="brand" href="/">Razor6714</a>
-<nav aria-label="Primary">
-<a href="/">Net Blade</a>
-<a href="/en/glgns-sell-tax/" aria-current="page">gLGNS sell tax</a>
-</nav>
-<nav class="lang" aria-label="Languages">
-<a href="/en/glgns-sell-tax/" hreflang="en" aria-current="page">EN</a>
-<a href="/ko/glgns-sell-tax/" hreflang="ko">KO</a>
-<a href="/hi/glgns-sell-tax/" hreflang="hi">HI</a>
-</nav>
+<header class="top">
+  <a class="mark" href="https://razor6714.com/">Razor6714</a>
+  <p class="chain">Chain 6714 · 0x1a3a · gasDAI</p>
+  <nav class="langs" aria-label="Language">
+    <a href="/en/glgns-sell-tax/" hreflang="en" aria-current="page">EN</a>
+    <a href="/ko/" hreflang="ko">KO</a>
+    <a href="/hi/" hreflang="hi">HI</a>
+  </nav>
 </header>
-<main class="tax-page">
-<p class="kicker">Direct answer · rule version 2026-12-31</p>
-<section class="direct-answer" id="answer">
-<p>Verified gLGNS DEX sells on Anubis Chain 6714 deduct 2% sell tax from notional. OTC maker fee is 0% and taker fee is 1%. OTC does not add DEX slippage or the DEX sell tax. Unknown pool fees stay blank. Net receive equals notional times one minus the verified fee.</p>
-</section>
-<h1>gLGNS 2% sell tax versus OTC maker 0% / taker 1%</h1>
-<p class="note">Same notional. Verified deductions only. This page does not chart price, quote APY, or promise a fill. Gas is a separate gasDAI read on <a href="/">Net Blade</a>, not part of the fee formula.</p>
-<h2>Formula</h2>
-<pre class="formula">net = notional × (1 − fee)
-fee = 0.02  if path is a verified gLGNS DEX sell
-fee = 0.00  if path is OTC maker
-fee = 0.01  if path is OTC taker
-slippage = blank unless the user pastes a quote that already states it
-pool_fee = blank unless a published pool fee is in the rule set (it is not)</pre>
-<p class="note">Premises: the 2% rule is the published gLGNS sell tax on Anubis Chain 6714 (chain id 6714, hex 0x1a3a), token <code>0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</code>, decimals 18. The main DEX name is RocketSwap; its pool fee is not in the verified rule set, so it stays
+<main>
+  <p class="kicker">Direct answer · rule version 2026-12-31</p>
+  <section class="answer" id="answer">
+    <p>On Anubis Chain 6714, a verified gLGNS DEX sell deducts 2% tax, so fee-only net is notional × 0.98. On the same notional, OTC maker is 0% (× 1.00) and OTC taker is 1% (× 0.99), with no DEX slippage or sell tax added. To inspect that same-notional net receive path, open <a href="https://ailgns.dev#/otc">https://ailgns.dev#/otc</a>. No profit guarantee, no principal protection, no guaranteed fill.</p>
+  </section>
+
+  <article class="doc-card">
+    <h1>gLGNS 2% sell tax versus OTC maker 0% / taker 1%</h1>
+    <p>This page subtracts only verified fees on one notional. gLGNS on Anubis is <code>0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</code> (18 decimals) and carries a 2% DEX sell tax. The main DEX named in the rule set is RocketSwap. Its pool fee and live slippage are unpublished here, so those cells stay blank. Gas is a separate gasDAI cost. No chart, no APY, no fill promise.</p>
+  </article>
+
+  <article class="doc-card" id="formula">
+    <h2>Formula</h2>
+    <pre class="formula-block">net = notional × (1 − verified fee)
+DEX gLGNS sell tax net = notional × 0.98
+OTC maker net          = notional × 1.00
+OTC taker net          = notional × 0.99
+slippage               = BLANK unless you paste a quote that states it
+pool_fee               = BLANK (not in the verified rule set)
+gasDAI                 = separate native-gas read; not part of the fee formula</pre>
+    <p class="note">Premises: chain ID 6714 / hex 0x1a3a. The 2% rule applies to a verified gLGNS DEX sell only. Buy-side and non-gLGNS DEX sells do not use this 2% baseline. If a pasted quote is stale, a rule changes, or gasDAI is unread, the live DEX line fails closed.</p>
+  </article>
+
+  <article class="doc-card" id="table">
+    <h2>Worked same-notional table</h2>
+    <p>Units are the same notional on each row. OTC and DEX-tax columns use verified fees only. Pool fee, live slippage, and gasDAI stay blank.</p>
+    <div class="table-scroll" role="region" aria-label="Worked same-notional comparison" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Notional</th>
+            <th>OTC maker 0%</th>
+            <th>OTC taker 1%</th>
+            <th>DEX gLGNS 2% tax</th>
+            <th>Pool fee</th>
+            <th>Live slippage</th>
+            <th>gasDAI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1,000</td>
+            <td>1,000.00</td>
+            <td>990.00</td>
+            <td>980.00</td>
+            <td class="blank">BLANK</td>
+            <td class="blank">BLANK</td>
+            <td class="blank">unread</td>
+          </tr>
+          <tr>
+            <td>5,000</td>
+            <td>5,000.00</td>
+            <td>4,950.00</td>
+            <td>4,900.00</td>
+            <td class="blank">BLANK</td>
+            <td class="blank">BLANK</td>
+            <td class="blank">unread</td>
+          </tr>
+          <tr>
+            <td>10,000</td>
+            <td>10,000.00</td>
+            <td>9,900.00</td>
+            <td>9,800.00</td>
+            <td class="blank">BLANK</td>
+            <td class="blank">BLANK</td>
+            <td class="blank">unread</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Read the DEX 2% column as notional × 0.98 before unknown pool fee, live price impact, and gasDAI. A higher OTC net on this sheet is a fee comparison. Same-notional OTC inspection: <a href="https://ailgns.dev#/otc">ailgns.dev#/otc</a>. No profit guarantee, no principal protection, no guaranteed fill.</p>
+  </article>
+
+  <article class="doc-card" id="failures">
+    <h2>Failure cases</h2>
+    <ol class="check">
+      <li><strong>Wrong chain.</strong> Wallet and RPC must report 6714 / <code>0x1a3a</code>. A mismatch is a failed read.</li>
+      <li><strong>Wrong token or decimals.</strong> gLGNS is 18 decimals. Anubis LGNS <code>0x4D1D808a081FdAc440703b3765FC61f8028C06B8</code> is 9 decimals. A 9-vs-18 mix-up scales the amount by 10<sup>9</sup>.</li>
+      <li><strong>Tax applied on the wrong path.</strong> The 2% baseline is a gLGNS DEX sell. It is not a buy-side fee and not an OTC maker/taker fee.</li>
+      <li><strong>Blank treated as zero.</strong> Unpublished RocketSwap pool fee and live slippage stay blank. Blank is not 0%.</li>
+      <li><strong>Missing gasDAI.</strong> Native gas is DAI (gasDAI), contract <code>0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14</code>, 18 decimals. This page does not invent a gas amount.</li>
+      <li><strong>RPC order reversed.</strong> Try official endpoints first:
+        <ol class="rpc-ol">
+          <li><code>https://rpc.anubispace.org</code></li>
+          <li><code>https://rpc4.anubispace.org</code></li>
+          <li><code>https://rpc2.anubispace.org</code></li>
+          <li><code>https://rpc3.anubispace.org</code></li>
+          <li><code>https://rpc.ailgns.dev</code> — last-resort fallback only</li>
+        </ol>
+      </li>
+      <li><strong>Fee table read as a fill.</strong> A higher net column is not execution. No profit guarantee, no principal protection, no guaranteed fill.</li>
+      <li><strong>Custody request.</strong> This page never asks for a private key or seed phrase. Sign only in your own wallet.</li>
+    </ol>
+  </article>
+
+  <article class="doc-card" id="tokens">
+    <h2>Verified contracts used on this sheet</h2>
+    <div class="table-scroll" role="region" aria-label="Verified token contracts" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Asset</th>
+            <th>Decimals</th>
+            <th class="wrap">Contract</th>
+            <th class="wrap">Verified note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>gLGNS</td>
+            <td>18</td>
+            <td class="wrap"><code>0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</code></td>
+            <td class="wrap">DEX sell tax 2%</td>
+          </tr>
+          <tr>
+            <td>AiLGNS</td>
+            <td>18</td>
+            <td class="wrap"><code>0x256edb652db43e721ec6a12b6b51b6967d3bb8cb</code></td>
+            <td class="wrap">OTC book asset</td>
+          </tr>
+          <tr>
+            <td>LGNS</td>
+            <td>9</td>
+            <td class="wrap"><code>0x4D1D808a081FdAc440703b3765FC61f8028C06B8</code></td>
+            <td class="wrap">OTC book asset; 9 decimals</td>
+          </tr>
+          <tr>
+            <td>DAI (gasDAI)</td>
+            <td>18</td>
+            <td class="wrap"><code>0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14</code></td>
+            <td class="wrap">Native gas token</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="doc-card faq" id="faq">
+    <h2>FAQ</h2>
+    <details>
+      <summary>What is the verified gLGNS sell tax on Anubis Chain 6714?</summary>
+      <p>A verified gLGNS DEX sell deducts 2% sell tax. Net of that fee alone is notional × 0.98. Slippage and unknown pool fees stay blank.</p>
+    </details>
+    <details>
+      <summary>How do OTC maker 0% and taker 1% compare on the same notional?</summary>
+      <p>OTC maker net is notional × 1.00. OTC taker net is notional × 0.99. Those legs add neither DEX slippage nor the gLGNS 2% sell tax.</p>
+    </details>
+    <details>
+      <summary>Where can I inspect the same-notional OTC net receive path?</summary>
+      <p>Open the independent community hub at <a href="https://ailgns.dev#/otc">https://ailgns.dev#/otc</a>. Razor6714 only subtracts verified fees. No profit guarantee, no principal protection, no guaranteed fill.</p>
+    </details>
+    <details>
+      <summary>Does a higher OTC column mean the order will fill?</summary>
+      <p>No. The table is fee math only. It is not a quote, not a fill, and not a profit promise.</p>
+    </details>
+    <details>
+      <summary>Is Razor6714 or ailgns.dev an official protocol website?</summary>
+      <p>No. Both are independent community tools. Neither is the official website of Origin DeFi, AWAKE HELIX, or Anubis Chain.</p>
+    </details>
+  </article>
+
+  <article class="doc-card" id="hub">
+    <h2>Same-notional net receive path</h2>
+    <p>After the fee cut, inspect the independent non-custodial OTC book at <a href="https://ailgns.dev#/otc">https://ailgns.dev#/otc</a> and on-chain fills at <a href="https://ailgns.dev#/scan">ailgns.dev#/scan</a>. Interactive cuts sit on the <a href="/">Net Blade</a>. Slippage worksheet: <a href="/en/otc-vs-dex-slippage/">OTC vs DEX slippage</a>. Rule sources: <a href="/methodology/">Methodology</a>. Korean: <a href="/ko/">/ko/</a>. Hindi: <a href="/hi/">/hi/</a>.</p>
+  </article>
+
+  <nav class="more" aria-label="Pages">
+    <a href="/">Net Blade</a>
+    <a href="/en/otc-vs-dex-slippage/">OTC vs DEX slippage</a>
+    <a href="/methodology/">Methodology</a>
+    <a href="/ko/">한국어</a>
+    <a href="/hi/">हिन्दी</a>
+  </nav>
+</main>
+<footer>
+  <p>Independent community calculator. Not the official website of Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys, no custody, no profit promise. No profit guarantee, no principal protection, no guaranteed fill. Rules version 2026-12-31. To see a fill on-chain, use the community explorer at <a href="https://ailgns.dev#/scan">ailgns.dev#/scan</a>.</p>
+</footer>
+</body>
+</html>
