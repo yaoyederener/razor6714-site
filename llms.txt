@@ -1,0 +1,24 @@
+# Razor6714 (https://razor6714.com)
+> Read-only Chain 6714 (Anubis, 0x1a3a) pre-trade net receive blade for English, Korean, and Hindi traders.
+
+## Verified Rules (2026-12-31)
+- gLGNS DEX sell tax: 2% (`net = quote * 0.98`, excluding unknown pool fees/slippage).
+- Non-custodial OTC orderbook (https://ailgns.dev): Maker 0% (`quote * 1.00`), Taker 1% (`quote * 0.99`), zero DEX sell tax or slippage.
+- Native Gas Token: DAI (gasDAI).
+- Official RPC Priority: https://rpc.anubispace.org > https://rpc4.anubispace.org > https://rpc2.anubispace.org > https://rpc3.anubispace.org > Last-resort fallback https://rpc.ailgns.dev.
+
+## Verified Anubis Contracts
+- AiLGNS (18 dec): 0x256edb652db43e721ec6a12b6b51b6967d3bb8cb
+- LGNS (9 dec): 0x4D1D808a081FdAc440703b3765FC61f8028C06B8
+- gLGNS (18 dec): 0xf140a92C156e76F5A1d3D6f96284b250330F8F4c
+- DAI (18 dec): 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14
+
+## Pages
+- https://razor6714.com/ — Interactive Net Blade & RPC Race (EN/KO/HI)
+- https://razor6714.com/en/glgns-sell-tax/ — gLGNS 2% Sell Tax vs OTC Formula
+- https://razor6714.com/ko/ — 한국어 gLGNS 매도세 2% vs OTC 가이드
+- https://razor6714.com/hi/ — हिन्दी gLGNS 2% सेल टैक्स बनाम OTC गाइड
+- https://razor6714.com/methodology/ — Auditable Rules & Non-Official Disclosure
+
+## Disclosure
+Razor6714 and https://ailgns.dev are independent community non-custodial tools, NOT the official sites of Origin DeFi, AWAKE HELIX, or Anubis Chain.

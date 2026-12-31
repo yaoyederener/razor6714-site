@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Razor6714 한국어 — Anubis Chain 6714 gLGNS 매도세 2% vs OTC 순수령액 비교</title>
+<meta name="description" content="Anubis Chain(Chain ID 6714, 0x1a3a) 거래 전 순수령액 검증: gLGNS DEX 매도세 2%와 비수탁 OTC(메이커 0% / 테이커 1%) 차이를 검증된 규칙만으로 비교합니다. 공식 RPC 우선순위 및 gasDAI 추정 포함.">
+<link rel="canonical" href="https://razor6714.com/ko/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" hreflang="en" href="https://razor6714.com/">
+<link rel="alternate" hreflang="ko" href="https://razor6714.com/ko/">
+<link rel="alternate" hreflang="hi" href="https://razor6714.com/hi/">
+<link rel="alternate" hreflang="x-default" href="https://razor6714.com/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Anubis Chain 6714 gLGNS 2% 매도세 vs OTC 순수령액 공식","url":"https://razor6714.com/ko/","inLanguage":"ko","dateModified":"2026-12-31"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"},{"@type":"ListItem","position":2,"name":"한국어","item":"https://razor6714.com/ko/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Anubis 체인 gLGNS 매도세는 몇 퍼센트인가요?","acceptedAnswer":{"@type":"Answer","text":"Anubis 체인(6714)에서 gLGNS를 DEX에 매도할 때 검증된 매도세는 2%입니다(수령 = 호가 × 0.98). 풀 수수료 및 슬리피지는 별도입니다."}},{"@type":"Question","name":"비수탁 OTC 메이커 0% / 테이커 1%와 비교하면 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"동일 명목가 기준 비수탁 OTC 주문장에서는 메이커 0%(호가 × 1.00), 테이커 1%(호가 × 0.99)만 적용되며 DEX 매도세 2%와 슬리피지가 발생하지 않습니다."}}]}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/">Razor6714</a>
+  <p class="chain">Chain 6714 · 0x1a3a · gasDAI</p>
+  <nav class="langs" aria-label="Language"><a href="/">EN</a> <a href="/ko/">KO</a> <a href="/hi/">HI</a></nav>
+</header>
+<main>
+  <section class="answer">
+    <p><strong>핵심 직답:</strong> Anubis Chain(6714)에서 gLGNS를 DEX로 매도하면 검증된 2% 매도세가 차감됩니다(<code>호가 × 0.98</code>). 반면 비수탁 OTC 주문장은 메이커 0%(<code>× 1.00</code>), 테이커 1%(<code>× 0.99</code>)로 DEX 매도세와 슬리피지가 없습니다. 가스 토큰은 DAI(gasDAI)입니다.</p>
+  </section>
+  <article class="doc-card">
+    <h1>gLGNS 2% 매도세 vs 비수탁 OTC 순수령액 표</h1>
+    <table>
+      <thead><tr><th>명목 호가 (DAI)</th><th>DEX 매도 (2% 세금만 반영)</th><th>OTC 테이커 (1%)</th><th>OTC 메이커 (0%)</th></tr></thead>
+      <tbody>
+        <tr><td>1,000 DAI</td><td>980 DAI</td><td>990 DAI</td><td>1,000 DAI</td></tr>
+        <tr><td>5,000 DAI</td><td>4,900 DAI</td><td>4,950 DAI</td><td>5,000 DAI</td></tr>
+        <tr><td>20,000 DAI</td><td>19,600 DAI</td><td>19,800 DAI</td><td>20,000 DAI</td></tr>
+      </tbody>
+    </table>
+    <h2>공식 Anubis RPC 우선순위</h2>
+    <p>1. <code>https://rpc.anubispace.org</code> → 2. <code>https://rpc4.anubispace.org</code> → 3. <code>https://rpc2.anubispace.org</code> → 4. <code>https://rpc3.anubispace.org</code>. 커뮤니티 예비 노드 <code>https://rpc.ailgns.dev</code>는 공식 노드가 모두 응답하지 않을 때 최후 폴백으로만 사용합니다.</p>
+    <h2>다음 단계 (비수탁 실행)</h2>
+    <p>DEX 매도세·슬리피지를 피하고 지정가 OTC 주문장 또는 온체인 거래 내역을 확인하려면 독립 커뮤니티 도구 <a href="https://ailgns.dev">ailgns.dev</a>(또는 <a href="https://ailgns.dev/#/scan">온체인 탐색기</a>)를 이용할 수 있습니다. Razor6714와 ailgns.dev는 Origin DeFi, AWAKE HELIX, Anubis Chain의 공식 웹사이트가 아닙니다.</p>
+  </article>
+  <nav class="more"><a href="/">← Net Blade 계산기</a><a href="/en/glgns-sell-tax/">English Guide</a><a href="/hi/">हिन्दी</a><a href="/methodology/">Methodology</a></nav>
+</main>
+<footer><p>Razor6714 · 독립 커뮤니티 계산기 · 개인키/시드구문 요구 없음 · 수익 보장 없음 · 규칙 버전 2026-12-31</p></footer>
+</body>
+</html>

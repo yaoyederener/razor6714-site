@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Razor6714 — Chain 6714 net receive before you sign</title>
+<meta name="description" content="Net Blade compares one notional on Chain 6714: gLGNS DEX sell tax 2% versus OTC maker 0% / taker 1%. No chart, no APY, no fill promise. Gas is a live gasDAI read.">
+<link rel="canonical" href="https://razor6714.com/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" hreflang="en" href="https://razor6714.com/">
+<link rel="alternate" hreflang="ko" href="https://razor6714.com/ko/">
+<link rel="alternate" hreflang="hi" href="https://razor6714.com/hi/">
+<link rel="alternate" hreflang="x-default" href="https://razor6714.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://razor6714.com/">
+<meta property="og:title" content="Razor6714 — net receive blade for Chain 6714">
+<meta property="og:description" content="Same notional. Verified deductions only: gLGNS sell tax 2%, OTC maker 0% / taker 1%. Slippage and unknown pool fees stay blank.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="hi_IN">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Razor6714 Net Blade","url":"https://razor6714.com/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only net-receive blade for AiLGNS, LGNS, gLGNS and DAI on Anubis Chain 6714. Applies verified gLGNS 2% sell tax and OTC maker 0% / taker 1%. Does not connect a wallet.","featureList":["Net Blade quote vs verified deductions vs net receive","RPC Race latency sample","eth_gasPrice gasDAI estimate"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the verified gLGNS sell tax on Anubis?","acceptedAnswer":{"@type":"Answer","text":"The verified gLGNS sell tax used here is 2% of the DEX sell quote. Unknown pool fees and DEX slippage are not invented."}},{"@type":"Question","name":"How does OTC maker 0% and taker 1% compare?","acceptedAnswer":{"@type":"Answer","text":"On the same notional, OTC maker net is quote × 1.00 and taker net is quote × 0.99. Those legs do not apply the DEX sell tax or DEX slippage."}},{"@type":"Question","name":"Which RPC is tried first?","acceptedAnswer":{"@type":"Answer","text":"Official order is rpc.anubispace.org, rpc4, rpc2, rpc3. rpc.ailgns.dev is last-resort fallback only."}},{"@type":"Question","name":"Is Razor6714 an official site?","acceptedAnswer":{"@type":"Answer","text":"No. Razor6714 and ailgns.dev are independent community tools, not the official sites of Origin DeFi, AWAKE HELIX, or Anubis Chain."}}]}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="https://razor6714.com/">Razor6714</a>
+  <p class="chain">Chain 6714 · 0x1a3a · gasDAI</p>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="ko" aria-pressed="false">KO</button>
+    <button type="button" data-lang="hi" aria-pressed="false">HI</button>
+  </nav>
+</header>
+<main>
+  <section class="answer" id="answer">
+    <p data-i18n="lead">On Chain 6714, net receive is notional minus only verified rules: gLGNS DEX sell tax 2%, OTC maker 0% or taker 1%. DEX slippage and unknown pool fees stay blank. Gas is an eth_gasPrice read in gasDAI, labeled estimate. No chart, no APY, no fill promise.</p>
+  </section>
+  <section class="blade" aria-labelledby="blade-title">
+    <h1 id="blade-title" data-i18n="h1">Net Blade</h1>
+    <form id="net-blade" autocomplete="off">
+      <label>Token
+        <select id="token" name="token">
+          <option>AiLGNS</option>
+          <option>LGNS</option>
+          <option selected>gLGNS</option>
+          <option>DAI</option>
+        </select>
+      </label>
+      <label>Side
+        <select id="side" name="side">
+          <option value="sell">Sell</option>
+          <option value="buy">Buy</option>
+        </select>
+      </label>
+      <label>Amount
+        <input id="amount" name="amount" inputmode="decimal" value="1000" required>
+      </label>
+      <label>DEX quote (pasted)
+        <input id="quote" name="quote" inputmode="decimal" value="1000" required>
+      </label>
+      <button type="submit" id="run-blade">Cut net</button>
+      <button type="button" id="copy-blade">Copy</button>
+      <button type="button" id="print-blade">Print</button>
+    </form>
+    <div class="cols" id="cols">
+      <article>
+        <h2>Quote</h2>
+        <p class="num" id="col-quote">1000</p>
+        <p class="note" data-i18n="qnote">User-pasted DEX quote. This page does not invent a pool price.</p>
+      </article>
+      <article>
+        <h2>Verified deductions</h2>
+        <ul>
+          <li>gLGNS sell tax 2% <b id="tax-amt">—</b></li>
+          <li>OTC maker 0% <b id="maker-fee">0</b></li>
+          <li>OTC taker 1% <b id="taker-fee">—</b></li>
+          <li>Pool fee <b>blank</b></li>
+          <li>DEX slippage <b>not applied</b></li>
+          <li>gasDAI est. <b id="gas-est">unread</b></li>
+        </ul>
+      </article>
+      <article>
+        <h2>Net receive</h2>
+        <p>DEX after 2% <span class="num" id="net-dex">—</span></p>
+        <p>OTC maker <span class="num" id="net-maker">—</span></p>
+        <p>OTC taker <span class="num" id="net-taker">—</span></p>
+        <p id="otc-hint" hidden>OTC net is higher on this notional because maker 0% / taker 1% do not add the DEX sell tax. Independent, non-custodial community book: <a href="https://ailgns.dev">ailgns.dev</a>. Not an official Origin, AWAKE, or Anubis site.</p>
+      </article>
+    </div>
+    <p class="formula">DEX gLGNS sell net = quote × 0.98. OTC maker = quote × 1.00. OTC taker = quote × 0.99. Buy side and non-gLGNS sells do not apply the 2% sell tax. Fails if the pasted quote is stale, the rule changes, or gasDAI is unread.</p>
+  </section>
+  <section class="race" aria-labelledby="race-title">
+    <h2 id="race-title">RPC Race</h2>
+    <p>Priority is fixed. Fallback is last and dimmed. Chain id expected: 6714.</p>
+    <button type="button" id="run-race">Sample latency</button>
+    <ol id="rpc-list">
+      <li data-rpc="https://rpc.anubispace.org">rpc.anubispace.org <span>—</span></li>
+      <li data-rpc="https://rpc4.anubispace.org">rpc4.anubispace.org <span>—</span></li>
+      <li data-rpc="https://rpc2.anubispace.org">rpc2.anubispace.org <span>—</span></li>
+      <li data-rpc="https://rpc3.anubispace.org">rpc3.anubispace.org <span>—</span></li>
+      <li class="fallback" data-rpc="https://rpc.ailgns.dev">rpc.ailgns.dev fallback <span>—</span></li>
+    </ol>
+    <p id="race-meta">No sample yet. UTC stamp appears after a read.</p>
+  </section>
+  <nav class="more" aria-label="Pages">
+    <a href="/en/glgns-sell-tax/">gLGNS 2% sell tax</a>
+    <a href="/ko/">한국어</a>
+    <a href="/hi/">हिन्दी</a>
+    <a href="/methodology/">Methodology</a>
+  </nav>
+</main>
+<footer>
+  <p>Independent community calculator. Not the official website of Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys, no custody, no profit promise. Rules version 2026-12-31. To see a fill on-chain, use the community explorer at <a href="https://ailgns.dev#/scan">ailgns.dev#/scan</a>.</p>
+</footer>
+<script type="application/json" id="i18n">
+{"ko":{"lead":"체인 6714에서 순수령은 검증된 규칙만 뺍니다. gLGNS DEX 매도세 2%, OTC 메이커 0% 또는 테이커 1%. 슬리피지와 미확인 풀 수수료는 비웁니다. 가스는 gasDAI eth_gasPrice 추정치입니다. 시세·APY·체결 약속 없음.","h1":"넷 블레이드","qnote":"사용자가 붙여 넣은 DEX 호가. 이 페이지는 풀 가격을 만들지 않습니다."},"hi":{"lead":"चेन 6714 पर शुद्ध प्राप्ति में केवल सत्यापित नियम घटते हैं: gLGNS DEX बिक्री कर 2%, OTC मेकर 0% या टेकर 1%. स्लिपेज और अज्ञात पूल शुल्क खाली रहते हैं. गैस gasDAI का अनुमान है. कोई चार्ट, APY या भराव वचन नहीं.","h1":"नेट ब्लेड","qnote":"उपयोगकर्ता द्वारा चिपकाया DEX भाव. यह पृष्ठ पूल मूल्य नहीं गढ़ता."}}
+</script>
+<script src="/app.js" defer></script>
+</body>
+</html>
