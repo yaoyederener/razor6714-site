@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OTC 0% / 1% vs RocketSwap DEX slippage and gas | Razor6714</title>
+<meta name="description" content="Anubis Chain 6714 worksheet: non-custodial OTC maker 0% / taker 1% versus RocketSwap DEX slippage, gLGNS 2% sell tax, and gasDAI. Pool fee and live slippage stay blank.">
+<link rel="canonical" href="https://razor6714.com/en/otc-vs-dex-slippage/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="alternate" hreflang="en" href="https://razor6714.com/en/otc-vs-dex-slippage/">
+<link rel="alternate" hreflang="x-default" href="https://razor6714.com/en/otc-vs-dex-slippage/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://razor6714.com/en/otc-vs-dex-slippage/">
+<meta property="og:title" content="OTC orderbook vs RocketSwap DEX slippage — Chain 6714 worksheet">
+<meta property="og:description" content="Same notional. OTC maker 0% / taker 1%. DEX gLGNS sell-tax baseline 2%. RocketSwap pool fee, live slippage, and gasDAI stay user-supplied or blank.">
+<meta property="og:locale" content="en_US">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b0e11">
+<style>
+.langs a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;font-family:var(--mono);font-size:.85rem;font-weight:700;background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:2px}
+.langs a[aria-current="page"],.langs a:hover{background:var(--lime);color:#0b0e11;border-color:var(--lime);border-bottom-color:var(--lime)}
+.kicker{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.direct-answer{border-left:3px solid var(--lime);background:var(--surface);padding:16px 18px;margin:0 0 24px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.direct-answer p{margin:0;font-size:.98rem;color:var(--ink)}
+.formula-block{font-family:var(--mono);font-size:.9rem;line-height:1.55;padding:14px 16px;margin:0 0 14px;background:var(--bg);border:1px solid var(--line);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.table-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;margin:12px 0 8px}
+.table-scroll table{display:table;width:100%;min-width:0;margin:0;overflow:visible}
+.table-scroll th,.table-scroll td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.table-scroll td.wrap,.table-scroll th.wrap{white-space:normal;overflow-wrap:anywhere}
+.blank{color:var(--muted)}
+.check{margin:0;padding:0 0 0 1.15rem;display:grid;gap:10px}
+.check li{padding-left:4px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:var(--mono);font-size:.95rem;color:var(--ink)}
+.faq details p{margin:0 0 12px;color:var(--muted);font-size:.92rem}
+h3{font-size:1rem;color:var(--ink);margin:18px 0 10px}
+.doc-card p,.doc-card li{font-size:.95rem}
+.rpc-ol{margin:8px 0 0;padding-left:1.2rem;font-family:var(--mono);font-size:.88rem}
+.rpc-ol li{margin:6px 0;overflow-wrap:anywhere}
+@media(max-width:700px){
+  .table-scroll th,.table-scroll td{font-size:.78rem;padding:8px 8px}
+  .direct-answer,.doc-card{padding:14px}
+}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"},
+{"@type":"ListItem","position":2,"name":"OTC vs DEX slippage","item":"https://razor6714.com/en/otc-vs-dex-slippage/"}
+]},
+{"@type":"TechArticle","headline":"Anubis Chain 6714: Non-custodial OTC orderbook (0% maker / 1% taker) vs RocketSwap DEX slippage and gas worksheet","url":"https://razor6714.com/en/otc-vs-dex-slippage/","inLanguage":"en","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Razor6714","url":"https://razor6714.com/"},"publisher":{"@type":"Organization","name":"Razor6714","url":"https://razor6714.com/"},"about":"Verified fee subtraction only: OTC maker 0%, OTC taker 1%, gLGNS DEX sell tax 2%. RocketSwap pool fee, live slippage, and gasDAI stay blank unless the user supplies them.","proficiencyLevel":"Beginner","dependencies":"Rule version 2026-12-31. Chain ID 6714 / 0x1a3a. Does not invent a RocketSwap pool fee, live slippage, or a fill."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does non-custodial OTC on Chain 6714 add DEX slippage or the gLGNS 2% sell tax?","acceptedAnswer":{"@type":"Answer","text":"No. Verified OTC maker fee is 0% and taker fee is 1%. Those legs do not add RocketSwap price impact, DEX slippage, or the gLGNS 2% sell tax."}},
+{"@type":"Question","name":"Why are RocketSwap pool fee and live slippage blank on this worksheet?","acceptedAnswer":{"@type":"Answer","text":"The verified rule set does not publish a RocketSwap pool fee or a live slippage figure. Those cells stay blank until the user pastes a quote. This page does not invent either number."}},
+{"@type":"Question","name":"What should I check before signing a Chain 6714 trade?","acceptedAnswer":{"@type":"Answer","text":"Confirm chain ID 6714 / 0x1a3a, keep a gasDAI reserve, match token decimals (LGNS 9; AiLGNS, gLGNS, and DAI 18), and use official RPCs starting with https://rpc.anubispace.org. https://rpc.ailgns.dev is last-resort fallback only."}},
+{"@type":"Question","name":"Is Razor6714 or ailgns.dev an official Origin, AWAKE, or Anubis website?","acceptedAnswer":{"@type":"Answer","text":"No. Razor6714 and ailgns.dev are independent community tools. Neither is the official website of Origin DeFi, AWAKE HELIX, or Anubis Chain. A higher fee-net column is not a fill or a profit promise."}}
+]}
+]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="https://razor6714.com/">Razor6714</a>
+  <p class="chain">Chain 6714 · 0x1a3a · gasDAI</p>
+  <nav class="langs" aria-label="Language">
+    <a href="/en/otc-vs-dex-slippage/" hreflang="en" aria-current="page">EN</a>
+    <a href="/ko/" hreflang="ko">KO</a>
+    <a href="/hi/" hreflang="hi">HI</a>
+  </nav>
+</header>
+<main>
+  <p class="kicker">Direct answer · rule version 2026-12-31</p>
+  <section class="direct-answer" id="answer">
+    <p>Non-custodial OTC on Anubis Chain 6714 charges maker 0% and taker 1%, and adds neither DEX slippage nor the gLGNS 2% sell tax. RocketSwap DEX sells can incur price impact and slippage, plus the 2% sell tax on gLGNS 0xf140a92C156e76F5A1d3D6f96284b250330F8F4c, and gas is paid in gasDAI.</p>
+  </section>
+
+  <article class="doc-card">
+    <h1>OTC orderbook vs RocketSwap DEX slippage and gas</h1>
+    <p>This worksheet compares one notional on Anubis Chain 6714 (chain ID 6714, hex 0x1a3a). It applies only verified deductions: OTC maker 0%, OTC taker 1%, and the gLGNS DEX sell tax of 2%. RocketSwap is the main DEX named in the rule set. Its pool fee and live slippage are not published here, so those cells stay blank. Gas is a separate gasDAI cost. No chart, no APY, no fill promise.</p>
+    <p>The verified non-custodial OTC book covers AiLGNS and LGNS. The 2% sell tax applies to a DEX sell of gLGNS. Same-notional columns below are fee math only. They are not a live quote.</p>
+  </article>
+
+  <article class="doc-card" id="formula">
+    <h2>Auditable net-receive formula</h2>
+    <pre class="formula-block">OTC maker net     = notional × 1.00
+OTC taker net     = notional × 0.99
+DEX gLGNS tax net = notional × 0.98
+  (sell-tax baseline only; pool fee and slippage not applied)
+
+DEX live net      = user-pasted RocketSwap quote
+                    − pool_fee     [BLANK unless user-supplied]
+                    − slippage     [BLANK unless user-supplied]
+                    − gLGNS 2% tax [only on a verified gLGNS DEX sell]
+gasDAI            = separate native-gas read [unread unless sampled]
+                    native gas token = DAI (gasDAI)
+                    DAI contract 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14</pre>
+    <p class="note">Premises: OTC maker 0% and taker 1% are verified community-book fees. The 2% figure is the verified gLGNS sell tax on Anubis, token <code>0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</code>, 18 decimals. Buy-side and non-gLGNS DEX sells do not use the 2% sell-tax baseline. If a pasted quote is stale, a rule changes, or gasDAI is unread, the live DEX line fails closed and stays incomplete.</p>
+  </article>
+
+  <article class="doc-card" id="table">
+    <h2>Worked notional comparison</h2>
+    <p>Units are the same notional on each row. OTC and DEX-tax columns use verified fees only. Pool fee, live slippage, and gasDAI stay blank.</p>
+    <div class="table-scroll" role="region" aria-label="Worked notional comparison" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Notional</th>
+            <th>OTC maker 0%</th>
+            <th>OTC taker 1%</th>
+            <th>DEX gLGNS 2% tax baseline</th>
+            <th>RocketSwap pool fee</th>
+            <th>Live slippage</th>
+            <th>gasDAI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1,000</td>
+            <td>1,000.00</td>
+            <td>990.00</td>
+            <td>980.00</td>
+            <td class="blank">BLANK</td>
+            <td class="blank">BLANK</td>
+            <td class="blank">unread</td>
+          </tr>
+          <tr>
+            <td>5,000</td>
+            <td>5,000.00</td>
+            <td>4,950.00</td>
+            <td>4,900.00</td>
+            <td class="blank">BLANK</td>
+            <td class="blank">BLANK</td>
+            <td class="blank">unread</td>
+          </tr>
+          <tr>
+            <td>10,000</td>
+            <td>10,000.00</td>
+            <td>9,900.00</td>
+            <td>9,800.00</td>
+            <td class="blank">BLANK</td>
+            <td class="blank">BLANK</td>
+            <td class="blank">unread</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Read the DEX 2% column as notional × 0.98 before unknown pool fee, live price impact, and gasDAI. A higher OTC net on this sheet is a fee comparison, not evidence that a book order or a RocketSwap swap will fill.</p>
+
+    <h3>User-supplied slippage worksheet</h3>
+    <p>Paste two numbers from the RocketSwap screen you actually see. Do not invent them.</p>
+    <div class="table-scroll" role="region" aria-label="User-supplied slippage worksheet" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th class="wrap">Field</th>
+            <th>Source</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="wrap">RocketSwap expected out (Q)</td>
+            <td>user-supplied</td>
+            <td class="blank">BLANK</td>
+          </tr>
+          <tr>
+            <td class="wrap">Minimum received / minOut (M)</td>
+            <td>user-supplied</td>
+            <td class="blank">BLANK</td>
+          </tr>
+          <tr>
+            <td class="wrap">Slippage gap = Q − M</td>
+            <td>only if both pasted</td>
+            <td class="blank">BLANK</td>
+          </tr>
+          <tr>
+            <td class="wrap">Published RocketSwap pool fee</td>
+            <td>not in rule set</td>
+            <td class="blank">BLANK</td>
+          </tr>
+          <tr>
+            <td class="wrap">gLGNS sell tax on Q</td>
+            <td>verified 2% if gLGNS DEX sell</td>
+            <td>Q × 0.02</td>
+          </tr>
+          <tr>
+            <td class="wrap">gasDAI estimate</td>
+            <td>eth_gasPrice on chain 6714</td>
+            <td class="blank">unread</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">OTC maker and taker lines do not take a slippage gap. DEX lines do. If Q or M is missing, leave the gap blank.</p>
+  </article>
+
+  <article class="doc-card" id="checklist">
+    <h2>Pre-execution failure and friction checklist</h2>
+    <ol class="check">
+      <li><strong>Chain ID.</strong> Wallet and RPC must report 6714 / <code>0x1a3a</code>. A mismatched chain is a failed read, not a trade.</li>
+      <li><strong>gasDAI reserve.</strong> Native gas on Anubis is DAI (gasDAI), contract <code>0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14</code>, 18 decimals. Keep a gasDAI balance before any swap, approve, or OTC take. This page does not invent a gas amount.</li>
+      <li><strong>Decimals.</strong> LGNS on Anubis uses 9 decimals (<code>0x4D1D808a081FdAc440703b3765FC61f8028C06B8</code>). AiLGNS (<code>0x256edb652db43e721ec6a12b6b51b6967d3bb8cb</code>), gLGNS (<code>0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</code>), and DAI use 18. A 9-vs-18 mix-up scales the amount by 10<sup>9</sup>.</li>
+      <li><strong>Token identity.</strong> Confirm the contract you intend. gLGNS DEX sells carry the verified 2% sell tax. OTC fee math on this page is the verified 0% / 1% book schedule for AiLGNS / LGNS.</li>
+      <li><strong>RPC order.</strong> Try official endpoints first. Use the community fallback only after those fail:
+        <ol class="rpc-ol">
+          <li><code>https://rpc.anubispace.org</code></li>
+          <li><code>https://rpc4.anubispace.org</code></li>
+          <li><code>https://rpc2.anubispace.org</code></li>
+          <li><code>https://rpc3.anubispace.org</code></li>
+          <li><code>https://rpc.ailgns.dev</code> — last-resort fallback only</li>
+        </ol>
+      </li>
+      <li><strong>Quote freshness.</strong> A pasted RocketSwap quote can move. Re-read Q and minOut immediately before signing. Blank slippage is not zero slippage.</li>
+      <li><strong>Custody.</strong> This worksheet never asks for a private key, seed phrase, or a transfer to this site. Sign only in your own wallet, on the venue you chose.</li>
+    </ol>
+  </article>
+
+  <article class="doc-card" id="tokens">
+    <h2>Verified Anubis tokens used on this sheet</h2>
+    <div class="table-scroll" role="region" aria-label="Verified token contracts" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Asset</th>
+            <th>Decimals</th>
+            <th class="wrap">Contract</th>
+            <th class="wrap">Verified note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AiLGNS</td>
+            <td>18</td>
+            <td class="wrap"><code>0x256edb652db43e721ec6a12b6b51b6967d3bb8cb</code></td>
+            <td class="wrap">OTC book asset</td>
+          </tr>
+          <tr>
+            <td>LGNS</td>
+            <td>9</td>
+            <td class="wrap"><code>0x4D1D808a081FdAc440703b3765FC61f8028C06B8</code></td>
+            <td class="wrap">OTC book asset; 9 decimals</td>
+          </tr>
+          <tr>
+            <td>gLGNS</td>
+            <td>18</td>
+            <td class="wrap"><code>0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</code></td>
+            <td class="wrap">DEX sell tax 2%</td>
+          </tr>
+          <tr>
+            <td>DAI (gasDAI)</td>
+            <td>18</td>
+            <td class="wrap"><code>0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14</code></td>
+            <td class="wrap">Native gas token</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="doc-card faq" id="faq">
+    <h2>FAQ</h2>
+    <details>
+      <summary>Does non-custodial OTC add DEX slippage or the gLGNS 2% sell tax?</summary>
+      <p>No. Verified OTC maker fee is 0% and taker fee is 1%. Those legs do not add RocketSwap price impact, DEX slippage, or the gLGNS 2% sell tax.</p>
+    </details>
+    <details>
+      <summary>Why are RocketSwap pool fee and live slippage blank?</summary>
+      <p>The verified rule set does not publish a RocketSwap pool fee or a live slippage figure. Those cells stay blank until you paste a quote. This page does not invent either number.</p>
+    </details>
+    <details>
+      <summary>What should I check before signing a Chain 6714 trade?</summary>
+      <p>Confirm chain ID 6714 / 0x1a3a, keep a gasDAI reserve, match decimals (LGNS 9; AiLGNS, gLGNS, and DAI 18), and use official RPCs starting with https://rpc.anubispace.org. https://rpc.ailgns.dev is last-resort fallback only.</p>
+    </details>
+    <details>
+      <summary>Is Razor6714 or ailgns.dev an official protocol website?</summary>
+      <p>No. Both are independent community tools. Neither is the official website of Origin DeFi, AWAKE HELIX, or Anubis Chain. A higher fee-net column is not a fill and not a profit promise.</p>
+    </details>
+  </article>
+
+  <article class="doc-card" id="hub">
+    <h2>Where the non-custodial book lives</h2>
+    <p>To inspect a non-custodial OTC orderbook or an on-chain fill, use the independent community hub at <a href="https://ailgns.dev">ailgns.dev</a> and its explorer at <a href="https://ailgns.dev#/scan">ailgns.dev#/scan</a>. Razor6714 only subtracts verified fees. It does not route orders, hold balances, or promise execution.</p>
+    <p>Interactive same-notional cuts and a live gasDAI sample sit on the <a href="/">Net Blade</a>. The gLGNS 2% sell-tax note is at <a href="/en/glgns-sell-tax/">/en/glgns-sell-tax/</a>. Rule sources are listed on <a href="/methodology/">Methodology</a>.</p>
+  </article>
+
+  <nav class="more" aria-label="Pages">
+    <a href="/">Net Blade</a>
+    <a href="/en/glgns-sell-tax/">gLGNS 2% sell tax</a>
+    <a href="/methodology/">Methodology</a>
+    <a href="/ko/">한국어</a>
+    <a href="/hi/">हिन्दी</a>
+  </nav>
+</main>
+<footer>
+  <p>Independent community worksheet. Razor6714 and ailgns.dev are not the official website of Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys, no custody, no profit promise, no fill promise. Rules version 2026-12-31.</p>
+</footer>
+</body>
+</html>
