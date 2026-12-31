@@ -209,6 +209,7 @@ function boot() {
   let saved = 'en';
   try { saved = sessionStorage.getItem('razor-lang') || 'en'; } catch (e) { /* ignore */ }
   applyLang(saved);
+  renderBlade('gLGNS', 'sell', 1000, 1000, 'click Cut net for live gasDAI');
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
 else boot();
