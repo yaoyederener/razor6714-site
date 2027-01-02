@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matcha / 0x True Fill Price &amp; Hidden Tax Waterfall | Razor6714</title>
+<meta name="description" content="Decompose cross-route crypto swap quotes into a 6-layer cost waterfall: aggregator router fee, LP pool fee, slippage impact, token transfer tax, and gas to reveal your true executed price.">
+<link rel="canonical" href="https://razor6714.com/products/matcha-hidden-tax/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://razor6714.com/products/matcha-hidden-tax/">
+<meta property="og:title" content="Matcha / 0x True Net Fill Price &amp; Hidden Tax Waterfall | Razor6714">
+<meta property="og:description" content="Peel router fee, LP fee, slippage, token sell tax, and gas into visual waterfall bars to expose real execution price.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Razor6714 Matcha / 0x Hidden Tax Waterfall Decomposer","url":"https://razor6714.com/products/matcha-hidden-tax/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only swap quote cost waterfall decomposer separating router fees, LP fees, price impact, token transfer/sell taxes, and gas to compute true net fill price."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://razor6714.com/products/"},{"@type":"ListItem","position":3,"name":"Matcha Hidden Tax Waterfall","item":"https://razor6714.com/products/matcha-hidden-tax/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is my realized crypto swap price worse than the headline quote?","acceptedAnswer":{"@type":"Answer","text":"Headline screen quotes frequently hide or separate aggregator monetization fees (e.g. 15 bps), underlying LP pool fees (30 bps), realized execution slippage, token transfer/sell taxes (such as 2% gLGNS), and approval + swap gas."}},{"@type":"Question","name":"How can I avoid stacked hidden DEX fees on larger sells?","acceptedAnswer":{"@type":"Answer","text":"Compare your true net waterfall against fixed-price non-custodial OTC (0% Maker / 1% Taker) at https://ailgns.dev/?from=razor6714#/otc."}}]}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/">Razor6714</a>
+  <p class="chain">Chain 6714 · 07/10 · vs Matcha / 0x</p>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="/">Net Blade</a>
+    <a class="accent-link" href="/products/" data-en="All 10 Tools" data-zh="全部10款工具">All 10 Tools</a>
+  </nav>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+  </nav>
+</header>
+<main data-calc="matcha-hidden-tax">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/">Razor6714</a><span>/</span><a href="/products/" data-en="Products" data-zh="产品中心">Products</a><span>/</span><span>Matcha Hidden Tax</span>
+  </nav>
+
+  <div class="hero-head">
+    <p class="kicker"><span class="bench-pill">BENCHMARK · MATCHA / 0X (MATCHA.XYZ)</span><span class="read-pill">6-LAYER COST WATERFALL</span></p>
+    <h1 data-en="Cross-Route True Fill Price &amp; Hidden Tax Waterfall" data-zh="Matcha / 0x 跨路由真实到手价与隐性税费瀑布拆解器">Cross-Route True Fill Price &amp; Hidden Tax Waterfall</h1>
+    <p class="hero-sub" data-en="Strip away every invisible deduction from a headline swap quote—router fee, LP fee, realized slippage, token sell tax, and gas—into a visual waterfall revealing your true net unit price." data-zh="把聚合界面标称报价拆解成可视化瀑布条：逐层剥离路由费、LP 池费、执行滑点、代币转账/卖出税与链上 Gas，一眼看穿真实净成交价。">Strip away every invisible deduction from a headline swap quote—router fee, LP fee, realized slippage, token sell tax, and gas—into a visual waterfall revealing your true net unit price.</p>
+  </div>
+
+  <section class="answer" id="answer">
+    <p data-en="Position-Zero Answer: A $20,000 swap quoted at $1.00/token with a 15 bps router fee, 30 bps LP fee, 1.25% slippage, and 2.00% sell tax actually nets ~$19,265 ($0.9633/token)—a hidden 367 bps execution drag." data-zh="位置零直答：一笔标称 $1.00 单价、总价 $20,000 的跨路由卖单，扣除 15 bps 路由费、30 bps 池费、1.25% 滑点与 2% 卖出税后，真实净到手仅约 $19,265（真实成交单价 $0.9633），隐性总摩擦高达 367 bps。">Position-Zero Answer: A $20,000 swap quoted at $1.00/token with a 15 bps router fee, 30 bps LP fee, 1.25% slippage, and 2.00% sell tax actually nets ~$19,265 ($0.9633/token)—a hidden 367 bps execution drag.</p>
+  </section>
+
+  <section class="calc-shell" aria-label="Matcha waterfall decomposer">
+    <div class="calc-head">
+      <h2 data-en="Quote-to-Net Waterfall Dissector" data-zh="报价到实收瀑布解剖台">Quote-to-Net Waterfall Dissector</h2>
+      <div class="calc-actions">
+        <button type="button" id="btn-copy" data-en="Copy Breakdown" data-zh="复制拆解明细">Copy Breakdown</button>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <h3 data-en="1. Headline Quote &amp; Fee Layers" data-zh="1. 标称报价与逐层费率">1. Headline Quote &amp; Fee Layers</h3>
+        <div class="field-grid">
+          <div class="field">
+            <label for="in-quote"><span data-en="Headline Quote (USD)" data-zh="标称总报价 (USD)">Headline Quote (USD)</span></label>
+            <input id="in-quote" type="number" min="10" step="1000" value="20000">
+          </div>
+          <div class="field">
+            <label for="in-unit-px"><span data-en="Quoted Unit Price ($)" data-zh="标称代币单价 ($)">Quoted Unit Price ($)</span></label>
+            <input id="in-unit-px" type="number" min="0.0001" step="0.05" value="1.00">
+          </div>
+          <div class="field">
+            <label for="in-router-bps"><span data-en="Router / Agg Fee (bps)" data-zh="路由/聚合器费 (bps)">Router / Agg Fee (bps)</span></label>
+            <input id="in-router-bps" type="number" min="0" max="200" step="1" value="15">
+          </div>
+          <div class="field">
+            <label for="in-lp-bps"><span data-en="Underlying LP Fee (bps)" data-zh="底层 LP 池费 (bps)">Underlying LP Fee (bps)</span></label>
+            <input id="in-lp-bps" type="number" min="0" max="300" step="5" value="30">
+          </div>
+          <div class="field">
+            <label for="in-slip"><span data-en="Realized Slippage (%)" data-zh="实际成交滑点 (%)">Realized Slippage (%)</span></label>
+            <input id="in-slip" type="number" min="0" max="25" step="0.05" value="1.25">
+          </div>
+          <div class="field">
+            <label for="in-gas"><span data-en="Gas + Approve (USD)" data-zh="Gas + 授权费 (USD)">Gas + Approve (USD)</span></label>
+            <input id="in-gas" type="number" min="0" step="0.1" value="1.50">
+          </div>
+          <div class="field full">
+            <label for="in-tax"><span data-en="Token Transfer / Sell Tax (%)" data-zh="代币转账 / 卖出税 (%)">Token Transfer / Sell Tax (%)</span></label>
+            <input id="in-tax" type="number" min="0" max="20" step="0.1" value="2.00">
+            <div class="presets">
+              <button type="button" class="preset" data-preset-tax data-val="0">0% Clean ERC20</button>
+              <button type="button" class="preset active" data-preset-tax data-val="2.0">2.0% gLGNS</button>
+              <button type="button" class="preset" data-preset-tax data-val="5.0">5.0% Tax Token</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 data-en="2. True Fill Price &amp; Cost Waterfall" data-zh="2. 真实成交单价与瀑布图">2. True Fill Price &amp; Cost Waterfall</h3>
+        <div class="kpi-grid cols-3">
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="True Net Fill" data-zh="真实净到手">True Net Fill</span>
+            <span class="kpi-val" id="out-true-net">—</span>
+            <span class="kpi-sub" id="out-true-px">—</span>
+          </div>
+          <div class="kpi danger">
+            <span class="kpi-label" data-en="Total Hidden Drag" data-zh="隐性总损耗">Total Hidden Drag</span>
+            <span class="kpi-val" id="out-drag-usd">—</span>
+            <span class="kpi-sub" id="out-drag-bps">—</span>
+          </div>
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="OTC Maker 0% Edge" data-zh="OTC 0% 挂单多拿">OTC Maker 0% Edge</span>
+            <span class="kpi-val" id="out-otc-save">—</span>
+            <span class="kpi-sub" data-en="Zero hidden fee stack" data-zh="彻底剥离多层隐藏扣费">Zero hidden fee stack</span>
+          </div>
+        </div>
+
+        <div class="bars" id="bars-matcha"></div>
+
+        <ul class="breakdown">
+          <li><span data-en="Router / Aggregator Fee" data-zh="路由 / 聚合器费">Router / Aggregator Fee</span><b id="bd-router">—</b></li>
+          <li><span data-en="Underlying LP Fee" data-zh="底层 LP 池费">Underlying LP Fee</span><b id="bd-lp">—</b></li>
+          <li><span data-en="Realized Slippage" data-zh="执行滑点冲击">Realized Slippage</span><b class="neg" id="bd-slip">—</b></li>
+          <li><span data-en="Token Sell Tax" data-zh="代币卖出税">Token Sell Tax</span><b class="neg" id="bd-tax">—</b></li>
+          <li><span data-en="Gas + Approval" data-zh="Gas 与授权费">Gas + Approval</span><b id="bd-gas">—</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="cta-copy">
+      <h2 data-en="Tired of 5-Layer Hidden Fee Stacks? Inspect Transparent OTC." data-zh="受够了五层隐形扣费？直达公开透明的非托管 OTC 订单簿">Tired of 5-Layer Hidden Fee Stacks? Inspect Transparent OTC.</h2>
+      <p data-en="See exact net receive upfront on ailgns.dev: 0% Maker, 1% Taker, zero router markup, zero LP slippage, zero DEX sell tax." data-zh="在 ailgns.dev 交易前所见即所得：0% Maker / 1% Taker，无聚合路由加价、无池子滑点、无隐藏转账税。">See exact net receive upfront on ailgns.dev: 0% Maker, 1% Taker, zero router markup, zero LP slippage, zero DEX sell tax.</p>
+      <p class="cta-disc">Independent community hub · Chain 6714 verified · Non-custodial.</p>
+    </div>
+    <a class="cta-btn" href="https://ailgns.dev/?from=razor6714#/otc" data-en="Open AiLGNS OTC Book →" data-zh="前往透明 OTC 挂单 →">Open AiLGNS OTC Book →</a>
+  </section>
+
+  <article class="doc-card">
+    <h2 data-en="Waterfall Accounting Identity" data-zh="瀑布拆解恒等式">Waterfall Accounting Identity</h2>
+    <pre class="formula-box">Pre_Tax_Net    = Quote − Router_Fee − LP_Fee − Slippage_Loss
+True_Net       = Pre_Tax_Net × (1 − Token_Sell_Tax) − Gas
+True_Unit_Px   = Quoted_Unit_Px × (True_Net / Quote)
+Total_Drag_bps = ((Quote − True_Net) / Quote) × 10,000</pre>
+  </article>
+
+  <article class="doc-card faq">
+    <h2 data-en="Frequently Asked Questions" data-zh="常见问题 FAQ">Frequently Asked Questions</h2>
+    <details>
+      <summary data-en="What is a 15 bps aggregator router fee?" data-zh="什么是 15 bps 聚合路由费？">What is a 15 bps aggregator router fee?</summary>
+      <p>Many DEX frontends and swap aggregators embed a 0.15% (15 bps) to 0.85% interface fee on top of underlying DEX LP fees. On $20,000, 15 bps silently deducts $30 before slippage even begins.</p>
+    </details>
+    <details>
+      <summary data-en="How do I measure realized slippage on a swap I already signed?" data-zh="怎么自查一笔已成交兑换的真实隐性损耗？">How do I measure realized slippage on a swap I already signed?</summary>
+      <p>Compare the USD value of tokens received on-chain (inspectable via <a href="https://ailgns.dev/?from=razor6714#/scan">ailgns.dev/#/scan</a>) against the mid-market quote at broadcast time.</p>
+    </details>
+  </article>
+
+  <nav class="more" aria-label="Related calculators">
+    <a href="/products/">← All 10 Calculators</a>
+    <a href="/products/pancakeswap-impact/">06 · PancakeSwap Tax Impact</a>
+    <a href="/products/cowswap-mev/">04 · CowSwap MEV Loss</a>
+    <a href="/products/1inch-slippage/">01 · 1inch Slippage Blade</a>
+  </nav>
+</main>
+<footer>
+  <p>Razor6714 · Independent read-only tool. Not affiliated with Matcha/0x, Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys · No custody · Explorer: <a href="https://ailgns.dev/?from=razor6714#/scan">ailgns.dev/#/scan</a>.</p>
+</footer>
+<script src="/products/products-core.js" defer></script>
+<script src="/products/calculators.js" defer></script>
+</body>
+</html>

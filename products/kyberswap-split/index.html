@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KyberSwap Large-Order Split &amp; TWAP Slippage Optimizer | Razor6714</title>
+<meta name="description" content="Optimize large crypto sells by comparing 1 single shot vs splitting into 2, 3, 5, 10, 15, or 20 TWAP tranches. Balances AMM slippage savings, arbitrage pool recovery, and cumulative gas cost.">
+<link rel="canonical" href="https://razor6714.com/products/kyberswap-split/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://razor6714.com/products/kyberswap-split/">
+<meta property="og:title" content="KyberSwap Split Routing &amp; TWAP Slippage vs Gas Optimizer | Razor6714">
+<meta property="og:description" content="Find the mathematically optimal number of split tranches balancing TWAP slippage savings against extra transaction gas.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Razor6714 KyberSwap Split Routing & TWAP Optimizer","url":"https://razor6714.com/products/kyberswap-split/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only TWAP order-splitting optimizer simulating 1 to 20 tranches with iterative constant-product pool replenishment versus cumulative gas cost and 0-slippage OTC."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://razor6714.com/products/"},{"@type":"ListItem","position":3,"name":"KyberSwap Split Optimizer","item":"https://razor6714.com/products/kyberswap-split/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does splitting a large sell into 10 smaller AMM swaps always save money?","acceptedAnswer":{"@type":"Answer","text":"Only if arbitrageurs partially replenish the pool between tranches AND slippage savings exceed the extra gas paid per slice. With 0% pool replenishment between slices, splitting yields identical AMM price impact while wasting extra gas."}},{"@type":"Question","name":"What beats even an optimal TWAP split on thin liquidity pools?","acceptedAnswer":{"@type":"Answer","text":"A single fixed-price non-custodial OTC order (0% Maker / 1% Taker) at https://ailgns.dev/?from=razor6714#/otc settles large blocks with zero price impact and single-transaction gas."}}]}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/">Razor6714</a>
+  <p class="chain">Chain 6714 · 09/10 · vs KyberSwap</p>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="/">Net Blade</a>
+    <a class="accent-link" href="/products/" data-en="All 10 Tools" data-zh="全部10款工具">All 10 Tools</a>
+  </nav>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+  </nav>
+</header>
+<main data-calc="kyberswap-split">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/">Razor6714</a><span>/</span><a href="/products/" data-en="Products" data-zh="产品中心">Products</a><span>/</span><span>KyberSwap Split</span>
+  </nav>
+
+  <div class="hero-head">
+    <p class="kicker"><span class="bench-pill">BENCHMARK · KYBERSWAP (KYBERSWAP.COM)</span><span class="read-pill">ITERATIVE TWAP OPTIMIZER</span></p>
+    <h1 data-en="Large-Order Split Routing &amp; TWAP Slippage Optimizer" data-zh="KyberSwap 大额卖币分批拆单与 TWAP 滑点最优解对比器">Large-Order Split Routing &amp; TWAP Slippage Optimizer</h1>
+    <p class="hero-sub" data-en="Compare 1 single shot vs splitting into 2, 3, 5, 10, 15, or 20 tranches with iterative arbitrage pool recovery to pinpoint the exact net-maximizing split count—and contrast against 1-fill OTC." data-zh="模拟 1 笔全卖 vs 拆 2/3/5/10/15/20 笔分批卖出的池子套利回补、滑点节省与 Gas 增量，自动标出净到手最高的最优拆单笔数，并直接对照一次性 0 滑点 OTC。">Compare 1 single shot vs splitting into 2, 3, 5, 10, 15, or 20 tranches with iterative arbitrage pool recovery to pinpoint the exact net-maximizing split count—and contrast against 1-fill OTC.</p>
+  </div>
+
+  <section class="answer" id="answer">
+    <p data-en="Position-Zero Answer: Selling $50,000 in 1 shot into a $200,000 depth pool loses ~$9,975 to AMM price impact. Splitting across 10–20 TWAP tranches with 65% arbitrage pool replenishment recovers ~$7,500+ at low gas, while a single non-custodial OTC Maker 0% fill eliminates all remaining AMM impact." data-zh="位置零直答：向 $200,000 深度池一次性砸盘 $50,000 会直接损失约 $9,975 滑点；若配合 65% 套利回补拆成 10–20 笔 TWAP 执行，在低 Gas 链上可挽回约 $7,500+；而走非托管 OTC 挂单 0% 则可单笔零滑点全部省下。">Position-Zero Answer: Selling $50,000 in 1 shot into a $200,000 depth pool loses ~$9,975 to AMM price impact. Splitting across 10–20 TWAP tranches with 65% arbitrage pool replenishment recovers ~$7,500+ at low gas, while a single non-custodial OTC Maker 0% fill eliminates all remaining AMM impact.</p>
+  </section>
+
+  <section class="calc-shell" aria-label="KyberSwap split optimizer">
+    <div class="calc-head">
+      <h2 data-en="Split Tranche vs Gas Equilibrium Desk" data-zh="拆单笔数与 Gas 权衡最优解算盘">Split Tranche vs Gas Equilibrium Desk</h2>
+      <div class="calc-actions">
+        <button type="button" id="btn-copy" data-en="Copy Report" data-zh="复制测算结果">Copy Report</button>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <h3 data-en="1. Order, Pool &amp; TWAP Recovery" data-zh="1. 卖单规模、池深与回补参数">1. Order, Pool &amp; TWAP Recovery</h3>
+        <div class="field-grid">
+          <div class="field">
+            <label for="in-notional"><span data-en="Total Sell Size (USD)" data-zh="总卖出金额 (USD)">Total Sell Size (USD)</span></label>
+            <input id="in-notional" type="number" min="100" step="1000" value="50000">
+          </div>
+          <div class="field">
+            <label for="in-depth"><span data-en="Pool Reserve Depth (USD)" data-zh="流动性池深度 (USD)">Pool Reserve Depth (USD)</span></label>
+            <input id="in-depth" type="number" min="1000" step="10000" value="200000">
+          </div>
+          <div class="field full">
+            <label for="in-recovery"><span data-en="Arb Pool Recovery Between Slices" data-zh="每笔间隔套利回补深度比例">Arb Pool Recovery Between Slices</span><span class="fval" id="val-recovery">65%</span></label>
+            <input id="in-recovery" type="range" min="0" max="100" step="5" value="65">
+          </div>
+          <div class="field">
+            <label for="in-lpfee"><span data-en="LP Fee (%)" data-zh="LP 费率 (%)">LP Fee (%)</span></label>
+            <input id="in-lpfee" type="number" min="0" max="3" step="0.05" value="0.30">
+          </div>
+          <div class="field">
+            <label for="in-gas"><span data-en="Gas per Slice (USD)" data-zh="单笔交易 Gas (USD)">Gas per Slice (USD)</span></label>
+            <input id="in-gas" type="number" min="0" step="0.1" value="0.50">
+            <div class="presets">
+              <button type="button" class="preset" data-preset-gas data-val="0.05">Anubis $0.05</button>
+              <button type="button" class="preset active" data-preset-gas data-val="0.50">L2/BSC $0.50</button>
+              <button type="button" class="preset" data-preset-gas data-val="8.00">ETH $8.00</button>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="in-tax"><span data-en="Token DEX Sell Tax (%)" data-zh="代币 DEX 卖出税 (%)">Token DEX Sell Tax (%)</span></label>
+            <input id="in-tax" type="number" min="0" max="20" step="0.5" value="0">
+            <div class="presets">
+              <button type="button" class="preset active" data-preset-tax data-val="0">0% Standard</button>
+              <button type="button" class="preset" data-preset-tax data-val="2">2% gLGNS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 data-en="2. Optimal Tranche Count &amp; Schedule" data-zh="2. 最优拆单解与各档位对照表">2. Optimal Tranche Count &amp; Schedule</h3>
+        <div class="kpi-grid">
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="Optimal AMM Split" data-zh="AMM 最优拆单笔数">Optimal AMM Split</span>
+            <span class="kpi-val" id="out-best-k">—</span>
+            <span class="kpi-sub">Net: <span id="out-best-net">—</span></span>
+          </div>
+          <div class="kpi danger">
+            <span class="kpi-label" data-en="1-Shot Single Swap Net" data-zh="1 笔全卖净到手">1-Shot Single Swap Net</span>
+            <span class="kpi-val" id="out-oneshot-net">—</span>
+            <span class="kpi-sub" data-en="Worst AMM price impact" data-zh="最大瞬时滑点砸盘">Worst AMM price impact</span>
+          </div>
+          <div class="kpi warn">
+            <span class="kpi-label" data-en="Saved by TWAP Splitting" data-zh="拆单比1笔全卖多拿">Saved by TWAP Splitting</span>
+            <span class="kpi-val" id="out-split-gain">—</span>
+            <span class="kpi-sub" data-en="After paying K × Gas" data-zh="已扣 K 笔累计 Gas">After paying K × Gas</span>
+          </div>
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="Extra Edge via OTC Maker" data-zh="OTC 0% 较最优拆单再省">Extra Edge via OTC Maker</span>
+            <span class="kpi-val" id="out-otc-gain">—</span>
+            <span class="kpi-sub" data-en="1 fill · 0 slippage · 0 wait" data-zh="单笔完成 · 无需等套利回补">1 fill · 0 slippage · 0 wait</span>
+          </div>
+        </div>
+
+        <div class="bars" id="bars-kyber"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Splits (K)</th>
+                <th>Per Slice</th>
+                <th>Slippage</th>
+                <th>Total Gas</th>
+                <th>Net Receive</th>
+                <th>vs 1-Shot</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-kyber-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="cta-copy">
+      <h2 data-en="Why Split 15 Times When One Fixed-Price OTC Order Has Zero Impact?" data-zh="何必苦等 15 笔分批砸盘？单笔非托管 OTC 零滑点直接出货">Why Split 15 Times When One Fixed-Price OTC Order Has Zero Impact?</h2>
+      <p data-en="Skip multi-hour TWAP price risk and AMM pool drain. Post a 0% Maker block order on ailgns.dev non-custodial OTC." data-zh="省去长时间分批卖出的行情踏空与反复 Gas 磨损，直接在 ailgns.dev 非托管 OTC 挂单 0% 固定价出货。">Skip multi-hour TWAP price risk and AMM pool drain. Post a 0% Maker block order on ailgns.dev non-custodial OTC.</p>
+      <p class="cta-disc">Independent community venue · Chain 6714 verified · Non-custodial.</p>
+    </div>
+    <a class="cta-btn" href="https://ailgns.dev/?from=razor6714#/otc" data-en="Open Block OTC Book →" data-zh="前往大额零滑点 OTC →">Open Block OTC Book →</a>
+  </section>
+
+  <article class="doc-card">
+    <h2 data-en="Iterative TWAP Pool-Replenishment Model" data-zh="迭代 TWAP 套利回补模型">Iterative TWAP Pool-Replenishment Model</h2>
+    <pre class="formula-box">For each slice i = 1..K:
+  dx_eff = (Notional / K) × (1 − LP_Fee)
+  out_i  = Ry − (Rx × Ry) / (Rx + dx_eff)
+  Rx     = (Rx + dx_eff) + Recovery × (Depth − (Rx + dx_eff))
+  Ry     = (Ry − out_i)  + Recovery × (Depth − (Ry − out_i))
+Total_Net(K) = Σ(out_i) × (1 − Sell_Tax) − K × Gas</pre>
+  </article>
+
+  <article class="doc-card faq">
+    <h2 data-en="Frequently Asked Questions" data-zh="常见问题 FAQ">Frequently Asked Questions</h2>
+    <details>
+      <summary data-en="What happens if I set Arb Pool Recovery to 0%?" data-zh="如果套利回补设为 0%，拆单还有用吗？">What happens if I set Arb Pool Recovery to 0%?</summary>
+      <p>Drag the recovery slider to 0% to verify: on an isolated constant-product pool with zero outside arbitrage between slices, 10 back-to-back sells yield the exact same AMM output as 1 sell—so 1-shot actually wins because it avoids 9 extra gas fees.</p>
+    </details>
+    <details>
+      <summary data-en="How does high Ethereum mainnet gas shift the optimum?" data-zh="在以太坊主网高 Gas 环境下最优拆单笔数会如何变化？">How does high Ethereum mainnet gas shift the optimum?</summary>
+      <p>Click the ETH $8.00 gas preset to watch the optimal split count shrink automatically whenever marginal gas cost outweighs marginal slippage saved.</p>
+    </details>
+  </article>
+
+  <nav class="more" aria-label="Related calculators">
+    <a href="/products/">← All 10 Calculators</a>
+    <a href="/products/1inch-slippage/">01 · 1inch Slippage Blade</a>
+    <a href="/products/jupiter-dca/">03 · Jupiter DCA Simulator</a>
+    <a href="/products/odos-batch-swap/">10 · Odos Batch Multi-Swap</a>
+  </nav>
+</main>
+<footer>
+  <p>Razor6714 · Independent read-only tool. Not affiliated with KyberSwap, Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys · No custody · Explorer: <a href="https://ailgns.dev/?from=razor6714#/scan">ailgns.dev/#/scan</a>.</p>
+</footer>
+<script src="/products/products-core.js" defer></script>
+<script src="/products/calculators.js" defer></script>
+</body>
+</html>

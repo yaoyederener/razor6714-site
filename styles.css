@@ -11,7 +11,7 @@
   --lime-dim: rgba(182, 255, 0, 0.12);
   --danger: #ff5c6c;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans KR", "Noto Sans Devanagari", "Segoe UI", sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Noto Sans SC", "Noto Sans KR", "Noto Sans Devanagari", "Segoe UI", sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -119,6 +119,47 @@ button:active { transform: scale(0.98); }
 #rpc-list li span { color: var(--lime); font-weight: 700; }
 #rpc-list li.fallback { opacity: 0.56; color: var(--muted); }
 #rpc-list li.fallback span { color: var(--muted); }
+
+.top-nav {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.top-nav a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 11px;
+  font-family: var(--mono); font-size: 0.82rem; font-weight: 700;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 2px;
+}
+.top-nav a:hover, .top-nav a.active {
+  border-color: var(--lime); color: var(--lime);
+}
+.top-nav a.accent-link {
+  background: var(--lime-dim); border-color: rgba(182, 255, 0, 0.55); color: var(--lime);
+}
+.top-nav a.accent-link:hover {
+  background: var(--lime); color: #0b0e11;
+}
+
+.pro-suite {
+  background: var(--surface); border: 1px solid var(--line); padding: 22px; margin-bottom: 24px;
+}
+.pro-suite-head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px; border-bottom: 1px solid var(--line); padding-bottom: 14px;
+}
+.pro-suite-head p { margin: 4px 0 0; font-size: 0.9rem; color: var(--muted); }
+.pro-suite-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px;
+}
+.pro-mini {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  padding: 12px 13px; background: var(--bg); border: 1px solid var(--line);
+  color: var(--ink); border-radius: 2px; transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.pro-mini:hover { border-color: var(--lime); transform: translateY(-1px); }
+.pro-mini-tag {
+  font-family: var(--mono); font-size: 0.72rem; color: var(--lime); letter-spacing: 0.05em; text-transform: uppercase;
+}
+.pro-mini strong { font-family: var(--mono); font-size: 0.92rem; color: var(--ink); line-height: 1.35; }
+.pro-mini span { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
 
 .more { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0; }
 .more a {

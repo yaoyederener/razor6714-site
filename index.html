@@ -20,6 +20,7 @@
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:locale:alternate" content="hi_IN">
 <meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Razor6714 Net Blade","url":"https://razor6714.com/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only net-receive blade for AiLGNS, LGNS, gLGNS and DAI on Anubis Chain 6714. Applies verified gLGNS 2% sell tax and OTC maker 0% / taker 1%. Does not connect a wallet.","featureList":["Net Blade quote vs verified deductions vs net receive","RPC Race latency sample","eth_gasPrice gasDAI estimate"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the verified gLGNS sell tax on Anubis?","acceptedAnswer":{"@type":"Answer","text":"The verified gLGNS sell tax used here is 2% of the DEX sell quote. Unknown pool fees and DEX slippage are not invented."}},{"@type":"Question","name":"How does OTC maker 0% and taker 1% compare?","acceptedAnswer":{"@type":"Answer","text":"On the same notional, OTC maker net is quote × 1.00 and taker net is quote × 0.99. Those legs do not apply the DEX sell tax or DEX slippage."}},{"@type":"Question","name":"Which RPC is tried first?","acceptedAnswer":{"@type":"Answer","text":"Official order is rpc.anubispace.org, rpc4, rpc2, rpc3. rpc.ailgns.dev is last-resort fallback only."}},{"@type":"Question","name":"Is Razor6714 an official site?","acceptedAnswer":{"@type":"Answer","text":"No. Razor6714 and ailgns.dev are independent community tools, not the official sites of Origin DeFi, AWAKE HELIX, or Anubis Chain."}}]}]}
 </script>
@@ -28,8 +29,13 @@
 <header class="top">
   <a class="mark" href="https://razor6714.com/">Razor6714</a>
   <p class="chain">Chain 6714 · 0x1a3a · gasDAI</p>
+  <nav class="top-nav" aria-label="Primary">
+    <a class="accent-link" href="/products/">10 Pro Calculators · 10大交易计算器</a>
+    <a href="/methodology/">Methodology</a>
+  </nav>
   <nav class="langs" aria-label="Language">
     <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="zh" aria-pressed="false">中文</button>
     <button type="button" data-lang="ko" aria-pressed="false">KO</button>
     <button type="button" data-lang="hi" aria-pressed="false">HI</button>
   </nav>
@@ -87,7 +93,7 @@
         <p>DEX after 2% <span class="num" id="net-dex">—</span></p>
         <p>OTC maker <span class="num" id="net-maker">—</span></p>
         <p>OTC taker <span class="num" id="net-taker">—</span></p>
-        <p id="otc-hint" hidden>OTC net is higher on this notional because maker 0% / taker 1% do not add the DEX sell tax. Independent, non-custodial community book: <a href="https://ailgns.dev">ailgns.dev</a>. Not an official Origin, AWAKE, or Anubis site.</p>
+        <p id="otc-hint" hidden>OTC net is higher on this notional because maker 0% / taker 1% do not add the DEX sell tax. Independent, non-custodial community book: <a href="https://ailgns.dev/?from=razor6714#/otc">ailgns.dev OTC</a>. Not an official Origin, AWAKE, or Anubis site.</p>
       </article>
     </div>
     <p class="formula">DEX gLGNS sell net = quote × 0.98. OTC maker = quote × 1.00. OTC taker = quote × 0.99. Buy side and non-gLGNS sells do not apply the 2% sell tax. Fails if the pasted quote is stale, the rule changes, or gasDAI is unread.</p>
@@ -105,7 +111,69 @@
     </ol>
     <p id="race-meta">No sample yet. UTC stamp appears after a read.</p>
   </section>
+  <section class="pro-suite" aria-labelledby="pro-suite-title">
+    <div class="pro-suite-head">
+      <div>
+        <h2 id="pro-suite-title">10 Pro Trading &amp; Execution Calculators · 10 大交易净到手计算器</h2>
+        <p>Benchmark AMM slippage, perp funding, MEV sandwich drag, split routing &amp; batch swaps before you sign — independent read-only quant tools paired with <a href="https://ailgns.dev/?from=razor6714">ailgns.dev</a>.</p>
+      </div>
+      <a class="more-cta" href="/products/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--lime);color:#0b0e11;font-family:var(--mono);font-weight:800;font-size:0.86rem;border:1px solid var(--lime);border-radius:2px;">Open All 10 Tools →</a>
+    </div>
+    <div class="pro-suite-grid">
+      <a class="pro-mini" href="/products/1inch-slippage/">
+        <span class="pro-mini-tag">01 · vs 1inch</span>
+        <strong>DEX Slippage Comparator</strong>
+        <span>x*y=k 大额滑点 vs 拆单 vs OTC 净到手</span>
+      </a>
+      <a class="pro-mini" href="/products/hyperliquid-perp/">
+        <span class="pro-mini-tag">02 · vs Hyperliquid</span>
+        <strong>Perp PnL &amp; Liq Blade</strong>
+        <span>1x–50x 杠杆盈亏、强平价与 8h 资金费</span>
+      </a>
+      <a class="pro-mini" href="/products/jupiter-dca/">
+        <span class="pro-mini-tag">03 · vs Jupiter</span>
+        <strong>DCA &amp; Limit Simulator</strong>
+        <span>定投均价 vs 一次性梭哈抗回撤模拟</span>
+      </a>
+      <a class="pro-mini" href="/products/cowswap-mev/">
+        <span class="pro-mini-tag">04 · vs CowSwap</span>
+        <strong>MEV Sandwich Loss</strong>
+        <span>0.5%–5% 滑点夹子损耗 vs 零夹子 OTC</span>
+      </a>
+      <a class="pro-mini" href="/products/gmx-fees/">
+        <span class="pro-mini-tag">05 · vs GMX</span>
+        <strong>Perp Fee &amp; Borrow Bill</strong>
+        <span>开平仓费率、借币年化与隔夜保本账单</span>
+      </a>
+      <a class="pro-mini" href="/products/pancakeswap-impact/">
+        <span class="pro-mini-tag">06 · vs PancakeSwap</span>
+        <strong>Fee Tier &amp; Sell Tax</strong>
+        <span>0.01%–1% 费率档 + gLGNS 2% 卖出税</span>
+      </a>
+      <a class="pro-mini" href="/products/matcha-hidden-tax/">
+        <span class="pro-mini-tag">07 · vs Matcha / 0x</span>
+        <strong>Hidden Tax Waterfall</strong>
+        <span>路由费/池费/税费/Gas 瀑布拆解真实价</span>
+      </a>
+      <a class="pro-mini" href="/products/dydx-tiers/">
+        <span class="pro-mini-tag">08 · vs dYdX</span>
+        <strong>Maker/Taker Tier Abacus</strong>
+        <span>阶梯费率与年度 Maker 0% 省钱算盘</span>
+      </a>
+      <a class="pro-mini" href="/products/kyberswap-split/">
+        <span class="pro-mini-tag">09 · vs KyberSwap</span>
+        <strong>Split &amp; TWAP Optimizer</strong>
+        <span>1笔 vs 拆3/5/10笔 滑点节省与 Gas 最优解</span>
+      </a>
+      <a class="pro-mini" href="/products/odos-batch-swap/">
+        <span class="pro-mini-tag">10 · vs Odos</span>
+        <strong>Batch Multi-Swap Desk</strong>
+        <span>2–6 币种一键汇总闪兑综合路由损耗</span>
+      </a>
+    </div>
+  </section>
   <nav class="more" aria-label="Pages">
+    <a href="/products/">10 Pro Calculators / 产品中心</a>
     <a href="/en/glgns-sell-tax/">gLGNS 2% sell tax</a>
     <a href="/en/otc-vs-dex-slippage/">OTC vs DEX Slippage Worksheet</a>
     <a href="/ko/">한국어</a>
@@ -114,7 +182,7 @@
   </nav>
 </main>
 <footer>
-  <p>Independent community calculator. Not the official website of Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys, no custody, no profit promise. Rules version 2026-12-31. To see a fill on-chain, use the community explorer at <a href="https://ailgns.dev#/scan">ailgns.dev#/scan</a>.</p>
+  <p>Independent community calculator. Not the official website of Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys, no custody, no profit promise. Rules version 2027-01-02. To see a fill on-chain, use the community explorer at <a href="https://ailgns.dev/?from=razor6714#/scan">ailgns.dev/#/scan</a>.</p>
 </footer>
 <script type="application/json" id="i18n">
 {"ko":{"lead":"체인 6714에서 순수령은 검증된 규칙만 뺍니다. gLGNS DEX 매도세 2%, OTC 메이커 0% 또는 테이커 1%. 슬리피지와 미확인 풀 수수료는 비웁니다. 가스는 gasDAI eth_gasPrice 추정치입니다. 시세·APY·체결 약속 없음.","h1":"넷 블레이드","qnote":"사용자가 붙여 넣은 DEX 호가. 이 페이지는 풀 가격을 만들지 않습니다."},"hi":{"lead":"चेन 6714 पर शुद्ध प्राप्ति में केवल सत्यापित नियम घटते हैं: gLGNS DEX बिक्री कर 2%, OTC मेकर 0% या टेकर 1%. स्लिपेज और अज्ञात पूल शुल्क खाली रहते हैं. गैस gasDAI का अनुमान है. कोई चार्ट, APY या भराव वचन नहीं.","h1":"नेट ब्लेड","qnote":"उपयोगकर्ता द्वारा चिपकाया DEX भाव. यह पृष्ठ पूल मूल्य नहीं गढ़ता."}}

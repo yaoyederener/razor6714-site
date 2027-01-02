@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dYdX Maker/Taker Fee Tiers &amp; Annual Rebate Abacus | Razor6714</title>
+<meta name="description" content="Benchmark dYdX orderbook Maker/Taker fee tiers across 6 monthly volume bands. Calculate monthly and annual USD saved by shifting market Taker orders to 0% Maker limit orders.">
+<link rel="canonical" href="https://razor6714.com/products/dydx-tiers/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://razor6714.com/products/dydx-tiers/">
+<meta property="og:title" content="dYdX Orderbook Maker/Taker Fee Tier &amp; Annual Savings Abacus | Razor6714">
+<meta property="og:description" content="Calculate how much USD active traders save per year by switching from Taker fees to 0% Maker limit orders.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Razor6714 dYdX Maker/Taker Fee Tier Abacus","url":"https://razor6714.com/products/dydx-tiers/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only orderbook Maker/Taker fee tier calculator mapping 30-day trading volume across 6 tiers and quantifying annual USD saved with Maker limit orders."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://razor6714.com/products/"},{"@type":"ListItem","position":3,"name":"dYdX Fee Tier Abacus","item":"https://razor6714.com/products/dydx-tiers/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much can an active trader save annually by shifting from Taker to Maker orders?","acceptedAnswer":{"@type":"Answer","text":"At $5M monthly volume (Tier 3: 0 bps Maker / 4 bps Taker), moving from 25% Maker to 85% Maker saves $14,400 per year—and executing 0% Maker limit orders instead of 100% Taker saves $24,000 per year."}},{"@type":"Question","name":"Where can I place 0% Maker non-custodial limit orders on Anubis Chain?","acceptedAnswer":{"@type":"Answer","text":"Use the independent non-custodial OTC orderbook at https://ailgns.dev/?from=razor6714#/otc where Maker fee is 0% and Taker fee is 1%."}}]}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/">Razor6714</a>
+  <p class="chain">Chain 6714 · 08/10 · vs dYdX</p>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="/">Net Blade</a>
+    <a class="accent-link" href="/products/" data-en="All 10 Tools" data-zh="全部10款工具">All 10 Tools</a>
+  </nav>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+  </nav>
+</header>
+<main data-calc="dydx-tiers">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/">Razor6714</a><span>/</span><a href="/products/" data-en="Products" data-zh="产品中心">Products</a><span>/</span><span>dYdX Fee Tiers</span>
+  </nav>
+
+  <div class="hero-head">
+    <p class="kicker"><span class="bench-pill">BENCHMARK · DYDX (DYDX.EXCHANGE)</span><span class="read-pill">6-TIER MAKER / TAKER ABACUS</span></p>
+    <h1 data-en="Orderbook Maker/Taker Fee Tier &amp; Annual Rebate Abacus" data-zh="dYdX 订单簿永续合约 Maker/Taker 费率阶梯与年度省钱算盘">Orderbook Maker/Taker Fee Tier &amp; Annual Rebate Abacus</h1>
+    <p class="hero-sub" data-en="Enter 30-day trading volume and adjust your Maker vs Taker order ratio to see your exact fee tier, rebate potential, and annual USD saved by posting 0% Maker limit orders." data-zh="输入 30 天成交量并拖动 Maker 挂单占比，自动匹配 6 档订单簿费率阶梯与负费率返佣，精准算出切换为 Maker 0% 限价挂单每年能省下多少真金白银。">Enter 30-day trading volume and adjust your Maker vs Taker order ratio to see your exact fee tier, rebate potential, and annual USD saved by posting 0% Maker limit orders.</p>
+  </div>
+
+  <section class="answer" id="answer">
+    <p data-en="Position-Zero Answer: On $5,000,000 monthly orderbook volume (Tier 3: 0.0 bps Maker / 4.0 bps Taker), trading 75% via Taker market orders costs $18,000/year. Raising Maker limit share from 25% to 85% immediately saves $14,400/year—showing why 0% Maker execution compounds into serious alpha." data-zh="位置零直答：月交易量 $5,000,000（Tier 3：Maker 0.0 bps / Taker 4.0 bps）时，如果 75% 习惯走市价吃单，一年手续费支出高达 $18,000；把限价挂单比例从 25% 提高到 85%，年度立刻省下 $14,400 现金。">Position-Zero Answer: On $5,000,000 monthly orderbook volume (Tier 3: 0.0 bps Maker / 4.0 bps Taker), trading 75% via Taker market orders costs $18,000/year. Raising Maker limit share from 25% to 85% immediately saves $14,400/year—showing why 0% Maker execution compounds into serious alpha.</p>
+  </section>
+
+  <section class="calc-shell" aria-label="dYdX fee tier calculator">
+    <div class="calc-head">
+      <h2 data-en="Volume Tier &amp; Annual Fee Savings Abacus" data-zh="成交量阶梯与年度省钱算盘">Volume Tier &amp; Annual Fee Savings Abacus</h2>
+      <div class="calc-actions">
+        <button type="button" id="btn-copy" data-en="Copy Report" data-zh="复制测算结果">Copy Report</button>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <h3 data-en="1. Monthly Volume &amp; Order Mix" data-zh="1. 月成交量与挂吃单占比">1. Monthly Volume &amp; Order Mix</h3>
+        <div class="field-grid">
+          <div class="field full">
+            <label for="in-vol"><span data-en="30-Day Trading Volume (USD)" data-zh="30 天交易量 (USD)">30-Day Trading Volume (USD)</span></label>
+            <input id="in-vol" type="number" min="1000" step="100000" value="5000000">
+            <div class="presets">
+              <button type="button" class="preset" data-preset-vol data-val="500000">$500k</button>
+              <button type="button" class="preset" data-preset-vol data-val="2000000">$2M</button>
+              <button type="button" class="preset active" data-preset-vol data-val="5000000">$5M</button>
+              <button type="button" class="preset" data-preset-vol data-val="30000000">$30M</button>
+              <button type="button" class="preset" data-preset-vol data-val="120000000">$120M</button>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="in-maker-cur"><span data-en="Current Maker Share" data-zh="当前挂单 (Maker) 比例">Current Maker Share</span><span class="fval" id="val-maker-cur">25% Maker / 75% Taker</span></label>
+            <input id="in-maker-cur" type="range" min="0" max="100" step="5" value="25">
+          </div>
+          <div class="field full">
+            <label for="in-maker-tgt"><span data-en="Target Limit-Order Maker Share" data-zh="优化目标挂单 (Maker) 比例">Target Limit-Order Maker Share</span><span class="fval" id="val-maker-tgt">85% Maker / 15% Taker</span></label>
+            <input id="in-maker-tgt" type="range" min="0" max="100" step="5" value="85">
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 data-en="2. Tier Match &amp; Annual USD Saved" data-zh="2. 费率阶梯与年度省费汇总">2. Tier Match &amp; Annual USD Saved</h3>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span class="kpi-label" data-en="Matched Fee Tier" data-zh="当前命中阶梯">Matched Fee Tier</span>
+            <span class="kpi-val" id="out-tier">—</span>
+            <span class="kpi-sub" id="out-rates">—</span>
+          </div>
+          <div class="kpi danger">
+            <span class="kpi-label" data-en="Current Annual Fee" data-zh="当前年化手续费">Current Annual Fee</span>
+            <span class="kpi-val" id="out-cur-yr">—</span>
+            <span class="kpi-sub" id="out-cur-mo">—</span>
+          </div>
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="Annual Saved (Target Mix)" data-zh="优化挂单占比年省">Annual Saved (Target Mix)</span>
+            <span class="kpi-val" id="out-save-yr">—</span>
+            <span class="kpi-sub">Target annual: <span id="out-tgt-yr">—</span></span>
+          </div>
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="0% Maker vs 100% Taker/yr" data-zh="0% Maker 较全吃单年省">0% Maker vs 100% Taker/yr</span>
+            <span class="kpi-val" id="out-zero-save">—</span>
+            <span class="kpi-sub" data-en="Pure limit execution advantage" data-zh="坚持挂限价单的纯年化收益">Pure limit execution advantage</span>
+          </div>
+        </div>
+
+        <div class="bars" id="bars-dydx"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>30d Vol</th>
+                <th>Maker</th>
+                <th>Taker</th>
+                <th>100% Taker/yr</th>
+                <th>100% Maker/yr</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-dydx-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="cta-copy">
+      <h2 data-en="Lock In 0% Maker Fee Without Needing $5M Monthly Volume" data-zh="无需 $5M 月交易量门槛：立即享受 0% Maker 非托管挂单">Lock In 0% Maker Fee Without Needing $5M Monthly Volume</h2>
+      <p data-en="On ailgns.dev non-custodial OTC, every Maker starts at 0% fee from dollar one—zero VIP tier gating, zero custody risk." data-zh="在 ailgns.dev 非托管 OTC 订单簿，无论资金量大小，第一笔 Maker 挂单即享 0% 手续费（吃单 1%），无需冲量解锁等级。">On ailgns.dev non-custodial OTC, every Maker starts at 0% fee from dollar one—zero VIP tier gating, zero custody risk.</p>
+      <p class="cta-disc">Independent community venue · Chain 6714 verified · Reference dYdX tiers are illustrative benchmarks.</p>
+    </div>
+    <a class="cta-btn" href="https://ailgns.dev/?from=razor6714#/otc" data-en="Post 0% Maker Order →" data-zh="前往 0% Maker 挂单 →">Post 0% Maker Order →</a>
+  </section>
+
+  <article class="doc-card">
+    <h2 data-en="Fee Tier Savings Formula" data-zh="年度手续费节省公式">Fee Tier Savings Formula</h2>
+    <pre class="formula-box">Monthly_Fee = Vol_30d × [Maker_% × (Maker_bps / 10000) + (1 − Maker_%) × (Taker_bps / 10000)]
+Annual_Save = (Current_Monthly_Fee − Target_Monthly_Fee) × 12
+(Negative Maker_bps represents a fee rebate credited back to the trader)</pre>
+  </article>
+
+  <article class="doc-card faq">
+    <h2 data-en="Frequently Asked Questions" data-zh="常见问题 FAQ">Frequently Asked Questions</h2>
+    <details>
+      <summary data-en="What does a negative Maker fee (-0.2 bps to -1.1 bps) mean?" data-zh="高阶梯中的负 Maker 费率（如 -0.5 bps）是什么意思？">What does a negative Maker fee (-0.2 bps to -1.1 bps) mean?</summary>
+      <p>A negative Maker rate is a liquidity rebate: the exchange pays you a small basis-point credit whenever your resting limit order provides depth and gets filled by a Taker.</p>
+    </details>
+    <details>
+      <summary data-en="Why does ailgns.dev offer 0% Maker from the first trade?" data-zh="为什么 ailgns.dev OTC 第一单就给 0% Maker？">Why does ailgns.dev offer 0% Maker from the first trade?</summary>
+      <p>Because peer-to-peer OTC orderbooks grow deeper when limit makers post quotes freely; charging 0% to Makers and 1% to Takers rewards patient liquidity providers immediately.</p>
+    </details>
+  </article>
+
+  <nav class="more" aria-label="Related calculators">
+    <a href="/products/">← All 10 Calculators</a>
+    <a href="/products/hyperliquid-perp/">02 · Hyperliquid Perp Blade</a>
+    <a href="/products/gmx-fees/">05 · GMX Overnight Borrow Bill</a>
+    <a href="/products/1inch-slippage/">01 · 1inch Slippage Blade</a>
+  </nav>
+</main>
+<footer>
+  <p>Razor6714 · Independent read-only tool. Not affiliated with dYdX, Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys · No custody · Explorer: <a href="https://ailgns.dev/?from=razor6714#/scan">ailgns.dev/#/scan</a>.</p>
+</footer>
+<script src="/products/products-core.js" defer></script>
+<script src="/products/calculators.js" defer></script>
+</body>
+</html>

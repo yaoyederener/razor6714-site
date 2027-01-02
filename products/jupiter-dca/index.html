@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jupiter DCA &amp; Limit Order Average-Cost Simulator | Razor6714</title>
+<meta name="description" content="Simulate on-chain DCA dollar-cost averaging vs Lump Sum across dip-rebound, bear, bull, and sideways volatility scenarios. Inspect average fill price, token count, and drawdown resilience.">
+<link rel="canonical" href="https://razor6714.com/products/jupiter-dca/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://razor6714.com/products/jupiter-dca/">
+<meta property="og:title" content="Jupiter DCA &amp; Limit Order Average-Cost Simulator | Razor6714">
+<meta property="og:description" content="Compare Lump Sum all-in vs scheduled on-chain DCA average entry price and max drawdown.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Razor6714 Jupiter DCA & Limit Order Simulator","url":"https://razor6714.com/products/jupiter-dca/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only on-chain DCA and limit order average cost simulator contrasting Lump Sum vs multi-slice recurring buys across four volatility scenarios."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://razor6714.com/products/"},{"@type":"ListItem","position":3,"name":"Jupiter DCA Simulator","item":"https://razor6714.com/products/jupiter-dca/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When does on-chain DCA beat Lump Sum investing?","acceptedAnswer":{"@type":"Answer","text":"DCA lowers average fill price and slashes maximum portfolio drawdown during Dip-Rebound, Downtrend accumulation, and Sideways volatile markets because fixed USD slices automatically acquire more tokens at lower prices."}},{"@type":"Question","name":"What hidden costs matter in recurring on-chain DCA orders?","acceptedAnswer":{"@type":"Answer","text":"Keeper execution fees (e.g., 0.10%) plus per-slice network gas compound with slice count. If slice size is too small relative to gas, over-splitting erodes net token accumulation."}},{"@type":"Question","name":"Where can I execute aggregated multi-chain spot swaps after simulating DCA?","acceptedAnswer":{"@type":"Answer","text":"Explore multi-chain spot swaps and token assets via independent community hub https://ailgns.dev/?from=razor6714#/stocks."}}]}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/">Razor6714</a>
+  <p class="chain">Chain 6714 · 03/10 · vs Jupiter</p>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="/">Net Blade</a>
+    <a class="accent-link" href="/products/" data-en="All 10 Tools" data-zh="全部10款工具">All 10 Tools</a>
+  </nav>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+  </nav>
+</header>
+<main data-calc="jupiter-dca">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/">Razor6714</a><span>/</span><a href="/products/" data-en="Products" data-zh="产品中心">Products</a><span>/</span><span>Jupiter DCA</span>
+  </nav>
+
+  <div class="hero-head">
+    <p class="kicker"><span class="bench-pill">BENCHMARK · JUPITER (JUP.AG)</span><span class="read-pill">DCA &amp; LIMIT COST ENGINE</span></p>
+    <h1 data-en="On-Chain Limit Order &amp; DCA Average-Cost Simulator" data-zh="Jupiter 链上限价单与 DCA 定投均价成本模拟器">On-Chain Limit Order &amp; DCA Average-Cost Simulator</h1>
+    <p class="hero-sub" data-en="Set total budget, recurring slice count, keeper fee, and volatility regime to benchmark scheduled DCA against Lump Sum entry cost and drawdown resilience." data-zh="设置总预算、定投期数、单次执行费与波动行情，直观对比一次性梭哈与 DCA 分批建仓的平均入场价、代币到手量与最大回撤表现。">Set total budget, recurring slice count, keeper fee, and volatility regime to benchmark scheduled DCA against Lump Sum entry cost and drawdown resilience.</p>
+  </div>
+
+  <section class="answer" id="answer">
+    <p data-en="Position-Zero Answer: In a 30% dip-and-rebound cycle, splitting $10,000 into 12 equal DCA fills achieves a ~15% lower harmonic average entry price and significantly shallower max drawdown than deploying all $10,000 upfront—provided per-fill gas remains small relative to slice size." data-zh="位置零直答：在 30% 深蹲反弹行情中，把 $10,000 拆成 12 期等额 DCA 定投，调和平均建仓价较一次性梭哈低约 15% 且最大回撤大幅收敛，但需注意单期 Gas 与执行费不可吞噬过小的定投金额。">Position-Zero Answer: In a 30% dip-and-rebound cycle, splitting $10,000 into 12 equal DCA fills achieves a ~15% lower harmonic average entry price and significantly shallower max drawdown than deploying all $10,000 upfront—provided per-fill gas remains small relative to slice size.</p>
+  </section>
+
+  <section class="calc-shell" aria-label="Jupiter DCA simulator">
+    <div class="calc-head">
+      <h2 data-en="DCA vs Lump Sum Strategy Desk" data-zh="DCA 定投 vs 一次性梭哈策略算盘">DCA vs Lump Sum Strategy Desk</h2>
+      <div class="calc-actions">
+        <button type="button" id="btn-copy" data-en="Copy Report" data-zh="复制测算结果">Copy Report</button>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <h3 data-en="1. Schedule &amp; Market Regime" data-zh="1. 定投计划与市场波动情景">1. Schedule &amp; Market Regime</h3>
+        <div class="field-grid">
+          <div class="field">
+            <label for="in-budget"><span data-en="Total Budget (USD)" data-zh="总投入预算 (USD)">Total Budget (USD)</span></label>
+            <input id="in-budget" type="number" min="10" step="500" value="10000">
+          </div>
+          <div class="field">
+            <label for="in-price"><span data-en="Start Spot Price (USD)" data-zh="初始现价 (USD)">Start Spot Price (USD)</span></label>
+            <input id="in-price" type="number" min="0.0001" step="any" value="10">
+          </div>
+          <div class="field full">
+            <label for="in-slices"><span data-en="Number of DCA Fills" data-zh="定投分批次数">Number of DCA Fills</span><span class="fval" id="val-slices">12 fills</span></label>
+            <input id="in-slices" type="range" min="2" max="52" step="1" value="12">
+          </div>
+          <div class="field full">
+            <label for="in-scenario"><span data-en="Price Path Scenario" data-zh="价格波动路径模型">Price Path Scenario</span></label>
+            <select id="in-scenario">
+              <option value="dip_rebound" selected>Dip &amp; Rebound (深蹲反弹 · V型震荡)</option>
+              <option value="downtrend">Downtrend Accumulate (单边阴跌吸筹)</option>
+              <option value="uptrend">Bull Rally (单边上涨趋势)</option>
+              <option value="chop">Sideways Chop (宽幅横盘震荡)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="in-amp"><span data-en="Volatility Amplitude" data-zh="行情波动幅度">Volatility Amplitude</span><span class="fval" id="val-amp">30%</span></label>
+            <input id="in-amp" type="range" min="5" max="60" step="1" value="30">
+          </div>
+          <div class="field">
+            <label for="in-fee"><span data-en="Keeper / Swap Fee (%)" data-zh="单次执行费 (%)">Keeper / Swap Fee (%)</span></label>
+            <input id="in-fee" type="number" min="0" max="3" step="0.05" value="0.10">
+          </div>
+          <div class="field">
+            <label for="in-gas"><span data-en="Gas per Fill (USD)" data-zh="单次链上 Gas (USD)">Gas per Fill (USD)</span></label>
+            <input id="in-gas" type="number" min="0" step="0.01" value="0.02">
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 data-en="2. Average Cost &amp; Drawdown Result" data-zh="2. 建仓均价与抗回撤结果">2. Average Cost &amp; Drawdown Result</h3>
+        <div class="kpi-grid">
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="DCA Average Cost" data-zh="DCA 定投均价">DCA Average Cost</span>
+            <span class="kpi-val" id="out-dca-avg">—</span>
+            <span class="kpi-sub" id="out-dca-sub">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-en="Lump Sum Entry Cost" data-zh="一次性梭哈成本">Lump Sum Entry Cost</span>
+            <span class="kpi-val" id="out-lump-avg">—</span>
+            <span class="kpi-sub" data-en="100% deployed at slice #1" data-zh="首期 100% 满仓买入">100% deployed at slice #1</span>
+          </div>
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="DCA Ending Value" data-zh="DCA 期末市值">DCA Ending Value</span>
+            <span class="kpi-val" id="out-dca-val">—</span>
+            <span class="kpi-sub" id="out-dca-roi">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-en="Lump Sum Ending Value" data-zh="一次性梭哈期末市值">Lump Sum Ending Value</span>
+            <span class="kpi-val" id="out-lump-val">—</span>
+            <span class="kpi-sub" id="out-lump-roi">—</span>
+          </div>
+        </div>
+
+        <div class="spark-wrap" id="spark-dca" aria-label="Simulated fill price path"></div>
+        <div class="spark-legend">
+          <span id="spark-min">—</span>
+          <span id="spark-avg">—</span>
+          <span id="spark-end">—</span>
+        </div>
+
+        <ul class="breakdown">
+          <li><span data-en="DCA Tokens Acquired" data-zh="DCA 累计购得代币数">DCA Tokens Acquired</span><b class="pos" id="bd-dca-tok">—</b></li>
+          <li><span data-en="Lump Sum Tokens Acquired" data-zh="一次性梭哈购得代币数">Lump Sum Tokens Acquired</span><b id="bd-lump-tok">—</b></li>
+          <li><span data-en="DCA Max Drawdown" data-zh="DCA 过程最大回撤">DCA Max Drawdown</span><b class="pos" id="bd-dca-dd">—</b></li>
+          <li><span data-en="Lump Sum Max Drawdown" data-zh="一次性梭哈最大回撤">Lump Sum Max Drawdown</span><b class="neg" id="bd-lump-dd">—</b></li>
+          <li><span data-en="Total DCA Fees + Gas" data-zh="定投累计手续费 + Gas">Total DCA Fees + Gas</span><b id="bd-fees">—</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="cta-copy">
+      <h2 data-en="Execute Spot Allocation &amp; Multi-Chain Swaps on AiLGNS" data-zh="制定好建仓节奏？直达 AiLGNS 聚合闪兑与资产交易入口">Execute Spot Allocation &amp; Multi-Chain Swaps on AiLGNS</h2>
+      <p data-en="Access aggregated multi-chain spot routing and on-chain tokenized assets on ailgns.dev without surrendering custody." data-zh="前往 ailgns.dev 多链聚合闪兑与链上美股/现货专区，按计划低摩擦分批执行，全程非托管钱包直签。">Access aggregated multi-chain spot routing and on-chain tokenized assets on ailgns.dev without surrendering custody.</p>
+      <p class="cta-disc">Simulation uses deterministic math curves for education · Not investment advice or return guarantee.</p>
+    </div>
+    <a class="cta-btn" href="https://ailgns.dev/?from=razor6714#/stocks" data-en="Open AiLGNS Swap &amp; Assets →" data-zh="前往 AiLGNS 聚合闪兑 →">Open AiLGNS Swap &amp; Assets →</a>
+  </section>
+
+  <article class="doc-card">
+    <h2 data-en="Harmonic Mean Formula" data-zh="定投调和平均公式">Harmonic Mean Formula</h2>
+    <pre class="formula-box">Slice_USD   = Total_Budget / N
+DCA_Tokens  = Σ [(Slice_USD × (1 − Fee) − Gas) / Price_i]   for i = 1..N
+DCA_Avg_Px  = Total_Budget / DCA_Tokens
+Lump_Tokens = (Total_Budget × (1 − Fee) − Gas) / Price_1</pre>
+  </article>
+
+  <article class="doc-card faq">
+    <h2 data-en="Frequently Asked Questions" data-zh="常见问题 FAQ">Frequently Asked Questions</h2>
+    <details>
+      <summary data-en="When does DCA underperform Lump Sum?" data-zh="什么行情下定投收益会低于一次性买入？">When does DCA underperform Lump Sum?</summary>
+      <p>In a straight Bull Rally where prices rise monotonically from day one, deploying capital earlier buys at lower prices. Switch the scenario selector to Bull Rally to verify the exact gap.</p>
+    </details>
+    <details>
+      <summary data-en="How do keeper fees and gas affect frequent DCA fills?" data-zh="高频定投时手续费和 Gas 有何影响？">How do keeper fees and gas affect frequent DCA fills?</summary>
+      <p>Every fill pays network gas. Splitting a $500 budget into 50 Ethereum fills at $5 gas each wastes 50% in gas; keep gas below 0.2% of each slice.</p>
+    </details>
+  </article>
+
+  <nav class="more" aria-label="Related calculators">
+    <a href="/products/">← All 10 Calculators</a>
+    <a href="/products/odos-batch-swap/">10 · Odos Batch Multi-Swap</a>
+    <a href="/products/kyberswap-split/">09 · KyberSwap TWAP Split</a>
+    <a href="/products/1inch-slippage/">01 · 1inch Slippage Blade</a>
+  </nav>
+</main>
+<footer>
+  <p>Razor6714 · Independent read-only tool. Not affiliated with Jupiter, Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys · No custody · Explorer: <a href="https://ailgns.dev/?from=razor6714#/scan">ailgns.dev/#/scan</a>.</p>
+</footer>
+<script src="/products/products-core.js" defer></script>
+<script src="/products/calculators.js" defer></script>
+</body>
+</html>

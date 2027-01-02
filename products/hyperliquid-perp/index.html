@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hyperliquid Perp PnL, Liquidation Price &amp; Funding Calculator | Razor6714</title>
+<meta name="description" content="Calculate on-chain perpetual leverage ROE, isolated liquidation price, distance-to-liq buffer, and 8h funding cost from 1x to 50x, with optional live Hyperliquid public allMids spot reference.">
+<link rel="canonical" href="https://razor6714.com/products/hyperliquid-perp/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://razor6714.com/products/hyperliquid-perp/">
+<meta property="og:title" content="Hyperliquid Perp PnL, Liquidation &amp; Funding Blade | Razor6714">
+<meta property="og:description" content="1x–50x Long/Short perp ROE, liquidation price, and 8h funding calculator with optional read-only Hyperliquid allMids reference.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Razor6714 Hyperliquid Perp PnL & Liquidation Calculator","url":"https://razor6714.com/products/hyperliquid-perp/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only perpetual futures leverage calculator for Long/Short 1x-50x ROE, isolated liquidation price, breakeven move, and cumulative 8h funding costs."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://razor6714.com/products/"},{"@type":"ListItem","position":3,"name":"Hyperliquid Perp Blade","item":"https://razor6714.com/products/hyperliquid-perp/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is isolated perpetual liquidation price calculated?","acceptedAnswer":{"@type":"Answer","text":"For an isolated Long at leverage L and maintenance margin rate MMR, liquidation approximates Entry × (1 − 1/L + MMR). For a Short, liquidation approximates Entry × (1 + 1/L − MMR)."}},{"@type":"Question","name":"How does 8-hour perpetual funding impact net ROE?","acceptedAnswer":{"@type":"Answer","text":"Funding applies to full leveraged notional (Collateral × Leverage), not just margin. At 10x leverage, a +0.01% 8h funding rate costs 0.30% of margin every 24 hours for Longs and credits Shorts."}},{"@type":"Question","name":"Where can I explore on-chain perpetual execution after modeling risk?","acceptedAnswer":{"@type":"Answer","text":"Inspect perpetual trading tools and routes via the independent community platform at https://ailgns.dev/?from=razor6714#/perp."}}]}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/">Razor6714</a>
+  <p class="chain">Chain 6714 · 02/10 · vs Hyperliquid</p>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="/">Net Blade</a>
+    <a class="accent-link" href="/products/" data-en="All 10 Tools" data-zh="全部10款工具">All 10 Tools</a>
+  </nav>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+  </nav>
+</header>
+<main data-calc="hyperliquid-perp">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/">Razor6714</a><span>/</span><a href="/products/" data-en="Products" data-zh="产品中心">Products</a><span>/</span><span>Hyperliquid Perp</span>
+  </nav>
+
+  <div class="hero-head">
+    <p class="kicker"><span class="bench-pill">BENCHMARK · HYPERLIQUID (APP.HYPERLIQUID.XYZ)</span><span class="read-pill">1x–50x ISOLATED PERP</span></p>
+    <h1 data-en="On-Chain Perp Leverage PnL, Liquidation &amp; Funding Calculator" data-zh="Hyperliquid 链上永续合约杠杆盈亏、强平价与资金费率计算器">On-Chain Perp Leverage PnL, Liquidation &amp; Funding Calculator</h1>
+    <p class="hero-sub" data-en="Model Long or Short 1x–50x positions with exact isolated liquidation buffer, cumulative 8-hour funding drag, round-trip fee, and optional read-only Hyperliquid allMids spot reference." data-zh="支持做多/做空与 1x–50x 杠杆，精准算出 ROE、逐仓强平价、8 小时资金费累计成本与保本价，并支持一键只读拉取 Hyperliquid 公开现价（内置离线兜底）。">Model Long or Short 1x–50x positions with exact isolated liquidation buffer, cumulative 8-hour funding drag, round-trip fee, and optional read-only Hyperliquid allMids spot reference.</p>
+  </div>
+
+  <section class="answer" id="answer">
+    <p data-en="Position-Zero Answer: On a 10x isolated Long with 0.5% maintenance margin, liquidation sits 9.5% below entry. Because funding accrues on full leveraged notional rather than collateral, holding a 10x Long for 72 hours at +0.01%/8h deducts 0.90% of margin before open/close fees." data-zh="位置零直答：10 倍逐仓做多（维持保证金率 0.5%）时，强平缓冲距离仅约 9.5%。资金费按完整杠杆名义仓位计收：10x 多单在 +0.01%/8h 费率下持仓 72 小时，仅资金费就会吃掉 0.90% 本金（不含开平仓手续费）。">Position-Zero Answer: On a 10x isolated Long with 0.5% maintenance margin, liquidation sits 9.5% below entry. Because funding accrues on full leveraged notional rather than collateral, holding a 10x Long for 72 hours at +0.01%/8h deducts 0.90% of margin before open/close fees.</p>
+  </section>
+
+  <section class="calc-shell" aria-label="Hyperliquid perp calculator">
+    <div class="calc-head">
+      <h2 data-en="Perpetual Risk &amp; Funding Desk" data-zh="永续合约风控与资金费算盘">Perpetual Risk &amp; Funding Desk</h2>
+      <div class="calc-actions">
+        <button type="button" id="btn-sync-hl" data-en="Sync Hyperliquid Mids" data-zh="拉取 Hyperliquid 现价">Sync Hyperliquid Mids</button>
+        <button type="button" id="btn-copy" data-en="Copy Report" data-zh="复制测算结果">Copy Report</button>
+      </div>
+    </div>
+
+    <div class="api-bar">
+      <span class="api-status" id="hl-status">Verified offline reference loaded (BTC $94,200 / ETH $3,380 / SOL $192.50 / HYPE $24.50) · Click Sync for live public allMids.</span>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <h3 data-en="1. Position Setup" data-zh="1. 合约仓位参数">1. Position Setup</h3>
+        <div class="field-grid">
+          <div class="field full">
+            <span class="flabel" data-en="Direction" data-zh="开仓方向">Direction</span>
+            <div class="seg">
+              <button type="button" data-side="long" class="active" data-en="LONG (做多)" data-zh="做多 LONG">LONG (做多)</button>
+              <button type="button" data-side="short" class="short-btn" data-en="SHORT (做空)" data-zh="做空 SHORT">SHORT (做空)</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="in-asset"><span data-en="Market Preset" data-zh="参考标的">Market Preset</span></label>
+            <select id="in-asset">
+              <option value="BTC" selected>BTC-PERP</option>
+              <option value="ETH">ETH-PERP</option>
+              <option value="SOL">SOL-PERP</option>
+              <option value="HYPE">HYPE-PERP</option>
+              <option value="CUSTOM">CUSTOM</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="in-margin"><span data-en="Collateral Margin (USD)" data-zh="投入保证金 (USD)">Collateral Margin (USD)</span></label>
+            <input id="in-margin" type="number" min="10" step="100" value="1000">
+          </div>
+          <div class="field full">
+            <label for="in-lev"><span data-en="Leverage (1x–50x)" data-zh="杠杆倍数 (1x–50x)">Leverage (1x–50x)</span><span class="fval" id="val-lev">10x</span></label>
+            <input id="in-lev" type="range" min="1" max="50" step="1" value="10">
+            <div class="presets">
+              <button type="button" class="preset" data-preset-lev data-val="3">3x</button>
+              <button type="button" class="preset" data-preset-lev data-val="5">5x</button>
+              <button type="button" class="preset active" data-preset-lev data-val="10">10x</button>
+              <button type="button" class="preset" data-preset-lev data-val="20">20x</button>
+              <button type="button" class="preset" data-preset-lev data-val="50">50x</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="in-entry"><span data-en="Entry Price (USD)" data-zh="开仓均价 (USD)">Entry Price (USD)</span></label>
+            <input id="in-entry" type="number" min="0.0001" step="any" value="94200">
+          </div>
+          <div class="field">
+            <label for="in-exit"><span data-en="Target Exit Price (USD)" data-zh="目标平仓价 (USD)">Target Exit Price (USD)</span></label>
+            <input id="in-exit" type="number" min="0.0001" step="any" value="101736">
+          </div>
+          <div class="field">
+            <label for="in-funding"><span data-en="8h Funding Rate (%)" data-zh="8h 资金费率 (%)">8h Funding Rate (%)</span></label>
+            <input id="in-funding" type="number" min="-1" max="1" step="0.005" value="0.01">
+          </div>
+          <div class="field">
+            <label for="in-hours"><span data-en="Hold Duration (Hours)" data-zh="持仓时长 (小时)">Hold Duration (Hours)</span></label>
+            <input id="in-hours" type="number" min="0" step="8" value="72">
+          </div>
+          <div class="field">
+            <label for="in-mmr"><span data-en="Maint. Margin (%)" data-zh="维持保证金率 (%)">Maint. Margin (%)</span></label>
+            <input id="in-mmr" type="number" min="0.1" max="10" step="0.1" value="0.5">
+          </div>
+          <div class="field">
+            <label for="in-fee-bps"><span data-en="Round-Trip Fee (bps)" data-zh="双边手续费 (bps)">Round-Trip Fee (bps)</span></label>
+            <input id="in-fee-bps" type="number" min="0" max="100" step="0.5" value="7">
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 data-en="2. PnL, Liquidation &amp; Sensitivity" data-zh="2. 盈亏、强平价与杠杆敏感度">2. PnL, Liquidation &amp; Sensitivity</h3>
+        <div class="kpi-grid">
+          <div class="kpi highlight" id="kpi-pnl-card">
+            <span class="kpi-label" data-en="Net PnL (After Fees &amp; Funding)" data-zh="净盈亏 (扣费与资金费)">Net PnL (After Fees &amp; Funding)</span>
+            <span class="kpi-val" id="out-net-pnl">—</span>
+            <span class="kpi-sub" id="out-roe">—</span>
+          </div>
+          <div class="kpi danger">
+            <span class="kpi-label" data-en="Est. Liquidation Price" data-zh="预估逐仓强平价">Est. Liquidation Price</span>
+            <span class="kpi-val" id="out-liq">—</span>
+            <span class="kpi-sub" id="out-liq-dist">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-en="Position Notional" data-zh="杠杆名义仓位">Position Notional</span>
+            <span class="kpi-val" id="out-notional">—</span>
+            <span class="kpi-sub" id="out-qty">—</span>
+          </div>
+          <div class="kpi warn">
+            <span class="kpi-label" data-en="Funding Cashflow" data-zh="资金费净收支">Funding Cashflow</span>
+            <span class="kpi-val" id="out-funding">—</span>
+            <span class="kpi-sub" id="out-funding-sub">—</span>
+          </div>
+        </div>
+
+        <ul class="breakdown">
+          <li><span data-en="Gross Price PnL" data-zh="毛价差盈亏">Gross Price PnL</span><b id="bd-gross">—</b></li>
+          <li><span data-en="Open + Close Trading Fees" data-zh="开平仓双边手续费">Open + Close Trading Fees</span><b class="neg" id="bd-fee">—</b></li>
+          <li><span data-en="Cumulative 8h Funding" data-zh="累计资金费收支">Cumulative 8h Funding</span><b id="bd-fund">—</b></li>
+          <li><span data-en="Breakeven Exit Price" data-zh="回本保本平仓价">Breakeven Exit Price</span><b class="pos" id="bd-be">—</b></li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Lev</th>
+                <th>Notional</th>
+                <th>Liq Price</th>
+                <th>Buffer</th>
+                <th>Net PnL</th>
+                <th>ROE</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-lev-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="cta-copy">
+      <h2 data-en="Ready to Trade Perpetuals with Verified Risk Parameters?" data-zh="算清强平价与资金费？直达 AiLGNS 永续合约入口">Ready to Trade Perpetuals with Verified Risk Parameters?</h2>
+      <p data-en="Open the AiLGNS perpetual trading desk to inspect live markets, transparent margin rules, and non-custodial execution." data-zh="前往 ailgns.dev 永续合约入口，查看实时盘口、透明保证金机制与非托管链上交易体验。">Open the AiLGNS perpetual trading desk to inspect live markets, transparent margin rules, and non-custodial execution.</p>
+      <p class="cta-disc">Leverage carries liquidation risk. Independent community tool · No financial advice or profit guarantee.</p>
+    </div>
+    <a class="cta-btn" href="https://ailgns.dev/?from=razor6714#/perp" data-en="Open AiLGNS Perps →" data-zh="前往 AiLGNS 永续合约 →">Open AiLGNS Perps →</a>
+  </section>
+
+  <article class="doc-card">
+    <h2 data-en="Auditable Perp Risk Formulas" data-zh="可审计永续合约公式">Auditable Perp Risk Formulas</h2>
+    <pre class="formula-box">Notional        = Margin × Leverage
+Long Liq Price  = Entry × (1 − 1 / Leverage + MMR)
+Short Liq Price = Entry × (1 + 1 / Leverage − MMR)
+Funding Cost    = Sign × Notional × Funding_8h × (Hours / 8)
+Net PnL         = Gross_PnL − Funding_Cost − (Notional × RoundTrip_bps / 10000)</pre>
+  </article>
+
+  <article class="doc-card faq">
+    <h2 data-en="Frequently Asked Questions" data-zh="常见问题 FAQ">Frequently Asked Questions</h2>
+    <details>
+      <summary data-en="How is isolated perpetual liquidation price calculated?" data-zh="逐仓永续合约强平价如何计算？">How is isolated perpetual liquidation price calculated?</summary>
+      <p>Isolated liquidation occurs when unrealized loss erodes initial margin down to the maintenance margin threshold (MMR). Higher leverage shrinks the adverse price buffer proportionally.</p>
+    </details>
+    <details>
+      <summary data-en="Why does positive funding hurt Longs and pay Shorts?" data-zh="为什么正资金费率由多头支付给空头？">Why does positive funding hurt Longs and pay Shorts?</summary>
+      <p>When perp prices trade above spot, positive funding transfers periodic payments from Longs to Shorts every 8 hours (or hourly equivalent) to anchor perp price to index.</p>
+    </details>
+  </article>
+
+  <nav class="more" aria-label="Related calculators">
+    <a href="/products/">← All 10 Calculators</a>
+    <a href="/products/gmx-fees/">05 · GMX Overnight Borrow Bill</a>
+    <a href="/products/dydx-tiers/">08 · dYdX Fee Tier Abacus</a>
+    <a href="/products/1inch-slippage/">01 · 1inch Slippage Blade</a>
+  </nav>
+</main>
+<footer>
+  <p>Razor6714 · Independent read-only tool. Not affiliated with Hyperliquid, Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys · No custody · Explorer: <a href="https://ailgns.dev/?from=razor6714#/scan">ailgns.dev/#/scan</a>.</p>
+</footer>
+<script src="/products/products-core.js" defer></script>
+<script src="/products/calculators.js" defer></script>
+</body>
+</html>

@@ -4,6 +4,7 @@ const I18N = {
   en: {
     lead: 'On Chain 6714, net receive is notional minus only verified rules: gLGNS DEX sell tax 2%, OTC maker 0% or taker 1%. DEX slippage and unknown pool fees stay blank. Gas is an eth_gasPrice read in gasDAI, labeled estimate. No chart, no APY, no fill promise.',
     h1: 'Net Blade',
+    qnote: 'User-pasted DEX quote. This page does not invent a pool price.',
     withheld: 'withheld',
     na: 'not applied',
     gasFail: 'gas unread — estimate unavailable',
@@ -12,9 +13,22 @@ const I18N = {
     copyOk: 'Copied',
     bad: 'Enter a positive amount and DEX quote. Unknown fees stay blank.'
   },
+  zh: {
+    lead: '在 Anubis 链（Chain 6714）上，净到手仅扣除已验证规则：gLGNS DEX 卖出税 2%，非托管 OTC 挂单 0% / 吃单 1%。未知池费与滑点留空不臆造；Gas 为 eth_gasPrice 实测 gasDAI 估算值。无K线、无APY、无成交承诺。',
+    h1: 'Net Blade 净到手刀锋',
+    qnote: '由用户粘贴的 DEX 报价，本页不臆造流动性池价格。',
+    withheld: '留空',
+    na: '不适用',
+    gasFail: '未读到 Gas — 暂无法估算',
+    fallback: '末位兜底',
+    official: '官方节点',
+    copyOk: '已复制',
+    bad: '请输入大于 0 的数量与 DEX 报价，未知费率保持留空。'
+  },
   ko: {
     lead: '체인 6714에서 순수령은 검증된 규칙만 뺍니다. gLGNS DEX 매도세 2%, OTC 메이커 0%·테이커 1%. DEX 슬리피지와 미확인 풀 수수료는 비웁니다. 가스는 gasDAI eth_gasPrice 실측 추정. 차트·APY·체결 약속 없음.',
     h1: '넷 블레이드',
+    qnote: '사용자가 붙여 넣은 DEX 호가. 이 페이지는 풀 가격을 만들지 않습니다.',
     withheld: '비움',
     na: '미적용',
     gasFail: '가스 미수신 — 추정 불가',
@@ -26,6 +40,7 @@ const I18N = {
   hi: {
     lead: 'चेन 6714 पर शुद्ध प्राप्ति में केवल सत्यापित नियम घटते हैं: gLGNS DEX बिक्री कर 2%, OTC मेकर 0% या टेकर 1%. DEX स्लिपेज और अज्ञात पूल शुल्क खाली. गैस gasDAI का eth_gasPrice अनुमान. कोई चार्ट, APY या भराव वचन नहीं.',
     h1: 'नेट ब्लेड',
+    qnote: 'उपयोगकर्ता द्वारा चिपकाया DEX भाव. यह पृष्ठ पूल मूल्य नहीं गढ़ता.',
     withheld: 'रोका',
     na: 'लागू नहीं',
     gasFail: 'गैस अपठित — अनुमान उपलब्ध नहीं',
@@ -104,7 +119,7 @@ function renderBlade(token, side, amount, quote, gasLine) {
     if (better) {
       funnel.append(document.createTextNode('OTC leg is higher or DEX net is withheld. Independent, non-custodial, not official: '));
       const a = document.createElement('a');
-      a.href = 'https://ailgns.dev/#/otc';
+      a.href = 'https://ailgns.dev/?from=razor6714#/otc';
       a.textContent = 'ailgns.dev order book';
       funnel.append(a);
     }

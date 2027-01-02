@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CowSwap MEV Sandwich Attack Loss vs Zero-MEV OTC Comparator | Razor6714</title>
+<meta name="description" content="Simulate hidden MEV sandwich attack losses at 0.5%, 1%, 3%, and 5% slippage tolerances on public AMMs vs CoW batch intent protection and 0-MEV non-custodial limit OTC.">
+<link rel="canonical" href="https://razor6714.com/products/cowswap-mev/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://razor6714.com/products/cowswap-mev/">
+<meta property="og:title" content="CowSwap MEV Sandwich Attack Loss vs OTC Comparator | Razor6714">
+<meta property="og:description" content="Quantify hidden MEV sandwich bot extraction across 0.5%–5% slippage tolerances vs zero-MEV limit OTC.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Razor6714 CowSwap MEV Sandwich Loss Comparator","url":"https://razor6714.com/products/cowswap-mev/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only MEV sandwich attack loss simulator quantifying hidden slippage tolerance capture versus intent batching and zero-MEV non-custodial OTC."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://razor6714.com/products/"},{"@type":"ListItem","position":3,"name":"CowSwap MEV Comparator","item":"https://razor6714.com/products/cowswap-mev/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does a sandwich MEV bot exploit high slippage tolerance?","acceptedAnswer":{"@type":"Answer","text":"When you broadcast an AMM swap with 3% or 5% slippage tolerance to a public mempool, a searcher front-runs your trade right up to your minAmountOut floor and back-runs immediately after, pocketing most of your slippage tolerance."}},{"@type":"Question","name":"Why does non-custodial limit OTC eliminate MEV sandwich attacks completely?","acceptedAnswer":{"@type":"Answer","text":"A peer-to-peer limit OTC order specifies an exact immutable price rather than trading along an AMM curve, leaving zero front-run/back-run price manipulation surface. Inspect non-custodial OTC at https://ailgns.dev/?from=razor6714#/otc."}}]}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/">Razor6714</a>
+  <p class="chain">Chain 6714 · 04/10 · vs CowSwap</p>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="/">Net Blade</a>
+    <a class="accent-link" href="/products/" data-en="All 10 Tools" data-zh="全部10款工具">All 10 Tools</a>
+  </nav>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+  </nav>
+</header>
+<main data-calc="cowswap-mev">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/">Razor6714</a><span>/</span><a href="/products/" data-en="Products" data-zh="产品中心">Products</a><span>/</span><span>CowSwap MEV</span>
+  </nav>
+
+  <div class="hero-head">
+    <p class="kicker"><span class="bench-pill">BENCHMARK · COWSWAP (SWAP.COW.FI)</span><span class="read-pill">MEV SANDWICH DEFENSE</span></p>
+    <h1 data-en="MEV Sandwich Attack Loss vs Zero-MEV OTC Comparator" data-zh="CowSwap 意图撮合防 MEV 夹子损耗与非托管 OTC 净到手对比器">MEV Sandwich Attack Loss vs Zero-MEV OTC Comparator</h1>
+    <p class="hero-sub" data-en="See how much a public mempool sandwich bot can extract when you set 0.5%, 1%, 3%, or 5% slippage tolerance—and compare against batch intent matching and 0-MEV non-custodial limit OTC." data-zh="直观模拟三明治夹子机器人在 0.5% / 1% / 3% / 5% 滑点容差下偷偷夹走的金额，对比意图批撮合与非托管限价 OTC 0 夹子净到手。">See how much a public mempool sandwich bot can extract when you set 0.5%, 1%, 3%, or 5% slippage tolerance—and compare against batch intent matching and 0-MEV non-custodial limit OTC.</p>
+  </div>
+
+  <section class="answer" id="answer">
+    <p data-en="Position-Zero Answer: Setting a loose 3% slippage tolerance on a $50,000 public AMM trade exposes up to $1,170 in silent MEV sandwich extraction (at 78% bot capture efficiency) on top of organic pool price impact. Non-custodial limit OTC executes at a fixed price with 0% Maker / 1% Taker fee and zero sandwich surface." data-zh="位置零直答：在公共内存池中以 3% 滑点容差交易 $50,000，按 78% 夹子捕获率算，除正常池子滑点外还会被三明治机器人悄无声息夹走约 $1,170。改用非托管限价 OTC 固定价成交（挂单 0% / 吃单 1%），彻底杜绝夹子攻击面。">Position-Zero Answer: Setting a loose 3% slippage tolerance on a $50,000 public AMM trade exposes up to $1,170 in silent MEV sandwich extraction (at 78% bot capture efficiency) on top of organic pool price impact. Non-custodial limit OTC executes at a fixed price with 0% Maker / 1% Taker fee and zero sandwich surface.</p>
+  </section>
+
+  <section class="calc-shell" aria-label="CowSwap MEV calculator">
+    <div class="calc-head">
+      <h2 data-en="Sandwich Leakage &amp; Protection Matrix" data-zh="三明治夹子损耗与防护对比算盘">Sandwich Leakage &amp; Protection Matrix</h2>
+      <div class="calc-actions">
+        <button type="button" id="btn-copy" data-en="Copy Report" data-zh="复制测算结果">Copy Report</button>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <h3 data-en="1. Trade &amp; Slippage Tolerance" data-zh="1. 交易额与滑点容差设定">1. Trade &amp; Slippage Tolerance</h3>
+        <div class="field-grid">
+          <div class="field full">
+            <label for="in-notional"><span data-en="Trade Notional (USD)" data-zh="交易金额 (USD)">Trade Notional (USD)</span></label>
+            <input id="in-notional" type="number" min="10" step="1000" value="50000">
+          </div>
+          <div class="field full">
+            <label for="in-tol"><span data-en="Slippage Tolerance (%)" data-zh="钱包设置滑点容差 (%)">Slippage Tolerance (%)</span></label>
+            <input id="in-tol" type="number" min="0.1" max="15" step="0.1" value="3.0">
+            <div class="presets">
+              <button type="button" class="preset" data-preset-tol data-val="0.5">0.5%</button>
+              <button type="button" class="preset" data-preset-tol data-val="1.0">1.0%</button>
+              <button type="button" class="preset active" data-preset-tol data-val="3.0">3.0%</button>
+              <button type="button" class="preset" data-preset-tol data-val="5.0">5.0%</button>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="in-depth"><span data-en="Pool Reserve Depth (USD)" data-zh="AMM 流动性池深度 (USD)">Pool Reserve Depth (USD)</span></label>
+            <input id="in-depth" type="number" min="1000" step="10000" value="400000">
+          </div>
+          <div class="field full">
+            <label for="in-capture"><span data-en="Searcher Tolerance Capture Ratio" data-zh="夹子机器人捕获容差比例">Searcher Tolerance Capture Ratio</span><span class="fval" id="val-capture">78%</span></label>
+            <input id="in-capture" type="range" min="20" max="98" step="1" value="78">
+          </div>
+          <div class="field full">
+            <label for="in-tax"><span data-en="Token DEX Sell Tax (%)" data-zh="代币 DEX 卖出税 (%)">Token DEX Sell Tax (%)</span></label>
+            <input id="in-tax" type="number" min="0" max="15" step="0.5" value="0">
+            <div class="presets">
+              <button type="button" class="preset active" data-preset-tax data-val="0">0% Standard</button>
+              <button type="button" class="preset" data-preset-tax data-val="2">2% gLGNS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 data-en="2. Hidden MEV Extraction vs Clean Execution" data-zh="2. 隐性夹子损失与零夹子对照">2. Hidden MEV Extraction vs Clean Execution</h3>
+        <div class="kpi-grid">
+          <div class="kpi danger">
+            <span class="kpi-label" data-en="Est. Hidden MEV Loss" data-zh="预计被夹金额">Est. Hidden MEV Loss</span>
+            <span class="kpi-val" id="out-mev-loss">—</span>
+            <span class="kpi-sub" id="out-mev-bps">—</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-en="Public Mempool Net" data-zh="公共 AMM 实到手">Public Mempool Net</span>
+            <span class="kpi-val" id="out-mempool-net">—</span>
+            <span class="kpi-sub" data-en="After impact + sandwich" data-zh="含滑点与被夹损耗">After impact + sandwich</span>
+          </div>
+          <div class="kpi warn">
+            <span class="kpi-label" data-en="CoW Batch Intent Net" data-zh="意图批撮合实到手">CoW Batch Intent Net</span>
+            <span class="kpi-val" id="out-cow-net">—</span>
+            <span class="kpi-sub" data-en="0 MEV · still pays pool impact" data-zh="0 夹子 · 仍含流动性冲击">0 MEV · still pays pool impact</span>
+          </div>
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="Non-Custodial OTC Maker" data-zh="非托管 OTC 挂单 0%">Non-Custodial OTC Maker</span>
+            <span class="kpi-val" id="out-otc-net">—</span>
+            <span class="kpi-sub" id="out-otc-sub">—</span>
+          </div>
+        </div>
+
+        <div class="bars" id="bars-cow"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Slippage Tol</th>
+                <th>MEV Extracted</th>
+                <th>Mempool Net</th>
+                <th>CoW Intent Net</th>
+                <th>OTC Maker 0%</th>
+                <th>OTC vs Mempool</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-mev-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="cta-copy">
+      <h2 data-en="Zero Sandwich Bots. Fixed-Price Non-Custodial Limit OTC." data-zh="彻底告别 MEV 夹子：改用固定价非托管 OTC 订单簿">Zero Sandwich Bots. Fixed-Price Non-Custodial Limit OTC.</h2>
+      <p data-en="Trade at exact signed limit prices on ailgns.dev (0% Maker / 1% Taker) with zero AMM curve manipulation and zero mempool front-running." data-zh="在 ailgns.dev 非托管 OTC 订单簿按精确限价成交（挂单 0% / 吃单 1%），不经 AMM 曲线，夹子机器人无从下手。">Trade at exact signed limit prices on ailgns.dev (0% Maker / 1% Taker) with zero AMM curve manipulation and zero mempool front-running.</p>
+      <p class="cta-disc">Independent non-custodial community book · Chain 6714 verified · No fill guarantee.</p>
+    </div>
+    <a class="cta-btn" href="https://ailgns.dev/?from=razor6714#/otc" data-en="Trade Zero-MEV OTC →" data-zh="前往零夹子 OTC →">Trade Zero-MEV OTC →</a>
+  </section>
+
+  <article class="doc-card">
+    <h2 data-en="MEV Extraction Model" data-zh="MEV 三明治损耗公式">MEV Extraction Model</h2>
+    <pre class="formula-box">Organic_Impact   = Notional / (Pool_Depth + Notional)
+MEV_Sandwich_USD = Notional × Slippage_Tolerance × Bot_Capture_Ratio
+Mempool_Net      = (Notional − Organic_Impact_USD − MEV_Sandwich_USD) × (1 − Sell_Tax)
+OTC_Maker_0%     = Notional × 1.00   (0 MEV · 0 AMM impact · 0 DEX sell tax)</pre>
+  </article>
+
+  <article class="doc-card faq">
+    <h2 data-en="Frequently Asked Questions" data-zh="常见问题 FAQ">Frequently Asked Questions</h2>
+    <details>
+      <summary data-en="Why do traders accidentally raise slippage tolerance to 3%–5%?" data-zh="为什么很多人会在卖 tax 币或行情剧烈时被迫把滑点调高到 3%–5%？">Why do traders accidentally raise slippage tolerance to 3%–5%?</summary>
+      <p>Tokens with sell taxes (like 2% gLGNS) or fast-moving volatile pools frequently revert at 0.5% slippage, tempting traders to set 3%–5%—which immediately signals an open buffet to public mempool sandwich bots.</p>
+    </details>
+    <details>
+      <summary data-en="How do CowSwap intent batches differ from limit OTC?" data-zh="意图批撮合和限价 OTC 有什么区别？">How do CowSwap intent batches differ from limit OTC?</summary>
+      <p>Intent batch auctions block MEV front-running via off-chain solver competition, while non-custodial limit OTC settles directly peer-to-peer at a fixed price with zero AMM depth impact and zero DEX sell tax.</p>
+    </details>
+  </article>
+
+  <nav class="more" aria-label="Related calculators">
+    <a href="/products/">← All 10 Calculators</a>
+    <a href="/products/1inch-slippage/">01 · 1inch Slippage Blade</a>
+    <a href="/products/matcha-hidden-tax/">07 · Matcha Hidden Tax Waterfall</a>
+    <a href="/products/pancakeswap-impact/">06 · PancakeSwap Tax Impact</a>
+  </nav>
+</main>
+<footer>
+  <p>Razor6714 · Independent read-only tool. Not affiliated with CowSwap, Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys · No custody · Explorer: <a href="https://ailgns.dev/?from=razor6714#/scan">ailgns.dev/#/scan</a>.</p>
+</footer>
+<script src="/products/products-core.js" defer></script>
+<script src="/products/calculators.js" defer></script>
+</body>
+</html>

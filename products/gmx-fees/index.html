@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GMX Perp Open/Close Fee, Borrowing &amp; Overnight Cost Bill | Razor6714</title>
+<meta name="description" content="Generate a decentralized perpetual holding cost invoice: open/close bps, hourly &amp; annualized borrowing fees, price impact, keeper gas, and exact breakeven move across 1–90 days.">
+<link rel="canonical" href="https://razor6714.com/products/gmx-fees/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://razor6714.com/products/gmx-fees/">
+<meta property="og:title" content="GMX Decentralized Perp Fee &amp; Overnight Cost Bill | Razor6714">
+<meta property="og:description" content="Itemize open/close fees, borrow APR, price impact, and exact breakeven price move before opening leveraged perps.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Razor6714 GMX Perp Fee & Overnight Cost Bill Generator","url":"https://razor6714.com/products/gmx-fees/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only decentralized perpetual fee bill generator calculating open/close bps, borrowing APR, keeper gas, and breakeven move percentage over 1 to 90 days."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://razor6714.com/products/"},{"@type":"ListItem","position":3,"name":"GMX Fee Bill","item":"https://razor6714.com/products/gmx-fees/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do decentralized perp borrowing fees silently drain swing positions?","acceptedAnswer":{"@type":"Answer","text":"Unlike peer-to-peer funding that can turn positive for one side, pool-backed borrowing fees (such as GMX borrow APR) always accrue against leveraged notional every hour regardless of price direction."}},{"@type":"Question","name":"How do you calculate the breakeven price move on a leveraged perp?","acceptedAnswer":{"@type":"Answer","text":"Breakeven Move % = Total Friction Cost (Open Fee + Close Fee + Borrow Cost + Price Impact + Gas) divided by Position Notional, multiplied by 100."}},{"@type":"Question","name":"Where can I inspect alternative perpetual execution desks?","acceptedAnswer":{"@type":"Answer","text":"Compare transparent perpetual execution at https://ailgns.dev/?from=razor6714#/perp."}}]}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/">Razor6714</a>
+  <p class="chain">Chain 6714 · 05/10 · vs GMX</p>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="/">Net Blade</a>
+    <a class="accent-link" href="/products/" data-en="All 10 Tools" data-zh="全部10款工具">All 10 Tools</a>
+  </nav>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+  </nav>
+</header>
+<main data-calc="gmx-fees">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/">Razor6714</a><span>/</span><a href="/products/" data-en="Products" data-zh="产品中心">Products</a><span>/</span><span>GMX Fee Bill</span>
+  </nav>
+
+  <div class="hero-head">
+    <p class="kicker"><span class="bench-pill">BENCHMARK · GMX (GMX.IO)</span><span class="read-pill">OVERNIGHT FRICTION INVOICE</span></p>
+    <h1 data-en="Decentralized Perp Fee, Borrow APR &amp; Overnight Holding Bill" data-zh="GMX 去中心化杠杆开平仓费率、借币费与隔夜持仓成本账单">Decentralized Perp Fee, Borrow APR &amp; Overnight Holding Bill</h1>
+    <p class="hero-sub" data-en="Input collateral, leverage, holding days, open/close bps, and borrowing APR to itemize total friction cost, collateral drag %, and the exact price move required just to break even." data-zh="输入保证金、杠杆倍数、持有天数、开平仓费率与借币年化，逐项列出总摩擦账单、本金侵蚀占比与回本所需保本涨幅。">Input collateral, leverage, holding days, open/close bps, and borrowing APR to itemize total friction cost, collateral drag %, and the exact price move required just to break even.</p>
+  </div>
+
+  <section class="answer" id="answer">
+    <p data-en="Position-Zero Answer: Holding a $50,000 leveraged position ($5,000 × 10x) for 14 days at 7 bps open/close fees and 18% borrow APR incurs ~$436 in total friction (~8.7% of collateral), requiring a +0.87% underlying price move simply to break even." data-zh="位置零直答：以 $5,000 保证金开 10x（名义仓位 $50,000）并持仓 14 天，按双边 7 bps 开平仓费 + 18% 借币年化测算，总摩擦成本约 $436（吞噬 8.7% 保证金），标的必须朝有利方向波动 +0.87% 才能打平保本。">Position-Zero Answer: Holding a $50,000 leveraged position ($5,000 × 10x) for 14 days at 7 bps open/close fees and 18% borrow APR incurs ~$436 in total friction (~8.7% of collateral), requiring a +0.87% underlying price move simply to break even.</p>
+  </section>
+
+  <section class="calc-shell" aria-label="GMX fee bill generator">
+    <div class="calc-head">
+      <h2 data-en="Perp Friction &amp; Overnight Cost Bill" data-zh="杠杆持仓隔夜摩擦成本账单">Perp Friction &amp; Overnight Cost Bill</h2>
+      <div class="calc-actions">
+        <button type="button" id="btn-copy" data-en="Copy Bill" data-zh="复制成本账单">Copy Bill</button>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <h3 data-en="1. Position &amp; Rate Inputs" data-zh="1. 仓位与费率参数">1. Position &amp; Rate Inputs</h3>
+        <div class="field-grid">
+          <div class="field">
+            <label for="in-collat"><span data-en="Collateral (USD)" data-zh="保证金 (USD)">Collateral (USD)</span></label>
+            <input id="in-collat" type="number" min="10" step="500" value="5000">
+          </div>
+          <div class="field">
+            <label for="in-apr"><span data-en="Borrowing APR (%)" data-zh="借币年化 APR (%)">Borrowing APR (%)</span></label>
+            <input id="in-apr" type="number" min="0" max="200" step="1" value="18">
+          </div>
+          <div class="field full">
+            <label for="in-lev"><span data-en="Leverage" data-zh="杠杆倍数">Leverage</span><span class="fval" id="val-lev">10x</span></label>
+            <input id="in-lev" type="range" min="1" max="50" step="1" value="10">
+          </div>
+          <div class="field full">
+            <label for="in-days"><span data-en="Holding Period (Days)" data-zh="计划持仓天数">Holding Period (Days)</span><span class="fval" id="val-days">14 days</span></label>
+            <input id="in-days" type="range" min="1" max="90" step="1" value="14">
+          </div>
+          <div class="field">
+            <label for="in-open-bps"><span data-en="Open Fee (bps)" data-zh="开仓费 (bps)">Open Fee (bps)</span></label>
+            <input id="in-open-bps" type="number" min="0" max="50" step="0.5" value="7">
+            <div class="presets">
+              <button type="button" class="preset" data-preset-open data-val="5">5 bps V2</button>
+              <button type="button" class="preset active" data-preset-open data-val="7">7 bps</button>
+              <button type="button" class="preset" data-preset-open data-val="10">10 bps V1</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="in-close-bps"><span data-en="Close Fee (bps)" data-zh="平仓费 (bps)">Close Fee (bps)</span></label>
+            <input id="in-close-bps" type="number" min="0" max="50" step="0.5" value="7">
+          </div>
+          <div class="field">
+            <label for="in-impact-bps"><span data-en="Price Impact (bps)" data-zh="开平仓滑点冲击 (bps)">Price Impact (bps)</span></label>
+            <input id="in-impact-bps" type="number" min="0" max="100" step="1" value="4">
+          </div>
+          <div class="field">
+            <label for="in-gas"><span data-en="Keeper Execution Gas ($)" data-zh="Keeper 执行费 ($)">Keeper Execution Gas ($)</span></label>
+            <input id="in-gas" type="number" min="0" step="0.2" value="1.2">
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 data-en="2. Itemized Cost Statement" data-zh="2. 逐项持仓成本账单">2. Itemized Cost Statement</h3>
+        <div class="kpi-grid">
+          <div class="kpi danger">
+            <span class="kpi-label" data-en="Total Friction Cost" data-zh="总摩擦成本">Total Friction Cost</span>
+            <span class="kpi-val" id="out-total">—</span>
+            <span class="kpi-sub" id="out-collat-drag">—</span>
+          </div>
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="Breakeven Price Move" data-zh="回本保本波动幅度">Breakeven Price Move</span>
+            <span class="kpi-val" id="out-breakeven">—</span>
+            <span class="kpi-sub" data-en="Underlying move to cover fees" data-zh="标的需朝有利方向波动">Underlying move to cover fees</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-en="Position Notional" data-zh="仓位名义价值">Position Notional</span>
+            <span class="kpi-val" id="out-notional">—</span>
+            <span class="kpi-sub" data-en="Collateral × Leverage" data-zh="保证金 × 杠杆">Collateral × Leverage</span>
+          </div>
+          <div class="kpi warn">
+            <span class="kpi-label" data-en="Hourly Borrow Rate" data-zh="每小时借币费率">Hourly Borrow Rate</span>
+            <span class="kpi-val" id="out-borrow-hr">—</span>
+            <span class="kpi-sub" data-en="Accrues continuously on notional" data-zh="按仓位名义价值逐时计提">Accrues continuously on notional</span>
+          </div>
+        </div>
+
+        <div class="bars" id="bars-gmx"></div>
+
+        <ul class="breakdown">
+          <li><span data-en="Open Fee" data-zh="开仓费">Open Fee</span><b id="bd-open">—</b></li>
+          <li><span data-en="Close Fee" data-zh="平仓费">Close Fee</span><b id="bd-close">—</b></li>
+          <li><span data-en="Cumulative Overnight Borrow" data-zh="累计隔夜借币费">Cumulative Overnight Borrow</span><b class="neg" id="bd-borrow">—</b></li>
+          <li><span data-en="Price Impact" data-zh="价格冲击成本">Price Impact</span><b id="bd-impact">—</b></li>
+          <li><span data-en="Keeper Gas" data-zh="链上执行 Gas">Keeper Gas</span><b id="bd-gas">—</b></li>
+          <li><span data-en="Total Bill" data-zh="账单总计">Total Bill</span><b class="neg" id="bd-total">—</b></li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hold</th>
+                <th>Borrow Cost</th>
+                <th>Total Bill</th>
+                <th>Breakeven</th>
+                <th>% of Margin</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-gmx-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="cta-copy">
+      <h2 data-en="Compare Perpetual Execution Before Paying Overnight Drift" data-zh="拒绝隐形隔夜借币抽血？前往 AiLGNS 永续合约入口">Compare Perpetual Execution Before Paying Overnight Drift</h2>
+      <p data-en="Review transparent on-chain perpetual execution options on ailgns.dev before committing swing capital." data-zh="前往 ailgns.dev 永续合约专区对比开平仓与持仓成本结构，心中有账再下重仓。">Review transparent on-chain perpetual execution options on ailgns.dev before committing swing capital.</p>
+      <p class="cta-disc">Independent community utility · Read-only math · Not financial advice.</p>
+    </div>
+    <a class="cta-btn" href="https://ailgns.dev/?from=razor6714#/perp" data-en="Open AiLGNS Perps →" data-zh="前往 AiLGNS 永续合约 →">Open AiLGNS Perps →</a>
+  </section>
+
+  <article class="doc-card">
+    <h2 data-en="Auditable Holding Cost Formula" data-zh="可审计持仓成本公式">Auditable Holding Cost Formula</h2>
+    <pre class="formula-box">Notional       = Collateral × Leverage
+Borrow_Cost    = Notional × (Borrow_APR / 100) × (Hold_Days / 365)
+Total_Friction = Notional × ((Open_bps + Close_bps + Impact_bps) / 10000) + Borrow_Cost + Gas
+Breakeven_%    = (Total_Friction / Notional) × 100</pre>
+  </article>
+
+  <article class="doc-card faq">
+    <h2 data-en="Frequently Asked Questions" data-zh="常见问题 FAQ">Frequently Asked Questions</h2>
+    <details>
+      <summary data-en="How do GMX V2 balanced vs imbalanced open fees work?" data-zh="开仓费 5 bps 与 7 bps 档位有什么区别？">How do GMX V2 balanced vs imbalanced open fees work?</summary>
+      <p>Orders that improve Long/Short open-interest balance pay a lower fee (e.g., 5 bps), while orders adding to the crowded side pay a higher fee (e.g., 7 bps) plus potential negative price impact.</p>
+    </details>
+    <details>
+      <summary data-en="Why does holding duration matter more than open fee?" data-zh="为什么中长线持仓中借币费往往远大于开平仓费？">Why does holding duration matter more than open fee?</summary>
+      <p>Open and close fees are paid once, whereas borrowing fees tick every hour on full leveraged notional. Over 30–90 days, borrowing fees frequently exceed trading fees by 5x–10x.</p>
+    </details>
+  </article>
+
+  <nav class="more" aria-label="Related calculators">
+    <a href="/products/">← All 10 Calculators</a>
+    <a href="/products/hyperliquid-perp/">02 · Hyperliquid Perp Blade</a>
+    <a href="/products/dydx-tiers/">08 · dYdX Fee Tier Abacus</a>
+    <a href="/products/matcha-hidden-tax/">07 · Matcha Hidden Tax Waterfall</a>
+  </nav>
+</main>
+<footer>
+  <p>Razor6714 · Independent read-only tool. Not affiliated with GMX, Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys · No custody · Explorer: <a href="https://ailgns.dev/?from=razor6714#/scan">ailgns.dev/#/scan</a>.</p>
+</footer>
+<script src="/products/products-core.js" defer></script>
+<script src="/products/calculators.js" defer></script>
+</body>
+</html>

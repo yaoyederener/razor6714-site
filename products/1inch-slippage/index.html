@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1inch DEX Slippage vs OTC Net Receive Comparator | Razor6714</title>
+<meta name="description" content="Benchmark 1inch multi-route DEX slippage using constant-product x*y=k math. Compare single-pool price impact, split routing, and 2% sell tax against 0% Maker / 1% Taker non-custodial OTC.">
+<link rel="canonical" href="https://razor6714.com/products/1inch-slippage/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://razor6714.com/products/1inch-slippage/">
+<meta property="og:title" content="1inch DEX Slippage vs OTC Net Receive Comparator | Razor6714">
+<meta property="og:description" content="Constant-product x*y=k slippage calculator comparing single-pool AMM, multi-route split swaps, and 0% Maker OTC net receive.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Razor6714 1inch Slippage vs OTC Comparator","url":"https://razor6714.com/products/1inch-slippage/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only constant-product x*y=k DEX slippage and multi-route aggregator net-proceeds comparator benchmarking 1inch-style splits against non-custodial OTC Maker 0% and Taker 1%."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://razor6714.com/products/"},{"@type":"ListItem","position":3,"name":"1inch Slippage Comparator","item":"https://razor6714.com/products/1inch-slippage/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is constant-product x*y=k AMM price impact calculated for large orders?","acceptedAnswer":{"@type":"Answer","text":"After deducting the LP fee f, effective sell size dx_eff = Notional × (1 − f) produces output R × dx_eff / (R + dx_eff) where R is one-side pool reserve depth. Pure price impact equals dx_eff / (R + dx_eff)."}},{"@type":"Question","name":"Why can non-custodial OTC Maker 0% beat even multi-route DEX aggregators on large sells?","acceptedAnswer":{"@type":"Answer","text":"Multi-route aggregators reduce single-pool slippage by splitting across pools, but still pay aggregate price impact, LP fees, and any token DEX sell tax (such as 2% on Anubis gLGNS). Non-custodial OTC Maker 0% and Taker 1% at https://ailgns.dev/?from=razor6714#/otc incur zero AMM slippage and zero DEX sell tax."}},{"@type":"Question","name":"Does this calculator read live Anubis Chain gasDAI safely?","acceptedAnswer":{"@type":"Answer","text":"Yes. Clicking the live gas button queries official Anubis RPCs in strict order (rpc.anubispace.org, rpc4, rpc2, rpc3) with rpc.ailgns.dev as last-resort fallback only, and never requests a wallet connection or private key."}}]}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/">Razor6714</a>
+  <p class="chain">Chain 6714 · 01/10 · vs 1inch</p>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="/">Net Blade</a>
+    <a class="accent-link" href="/products/" data-en="All 10 Tools" data-zh="全部10款工具">All 10 Tools</a>
+  </nav>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+  </nav>
+</header>
+<main data-calc="1inch-slippage">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/">Razor6714</a><span>/</span><a href="/products/" data-en="Products" data-zh="产品中心">Products</a><span>/</span><span>1inch Slippage</span>
+  </nav>
+
+  <div class="hero-head">
+    <p class="kicker"><span class="bench-pill">BENCHMARK · 1INCH (1INCH.IO)</span><span class="read-pill">x*y=k AMM MODEL</span></p>
+    <h1 data-en="Multi-Chain DEX Aggregator &amp; Large-Order Slippage Comparator" data-zh="1inch 多链 DEX 聚合报价与大额滑点损耗对比器">Multi-Chain DEX Aggregator &amp; Large-Order Slippage Comparator</h1>
+    <p class="hero-sub" data-en="Enter pool reserve depth and sell size to compare single-pool AMM impact, multi-route aggregator splits, and non-custodial OTC Maker 0% / Taker 1% net receive." data-zh="基于恒定乘积 x*y=k 模型输入池子深度与卖出金额，精准对比单池滑点、多路由聚合拆单与 OTC Maker 0% / Taker 1% 净到手差额。">Enter pool reserve depth and sell size to compare single-pool AMM impact, multi-route aggregator splits, and non-custodial OTC Maker 0% / Taker 1% net receive.</p>
+  </div>
+
+  <section class="answer" id="answer">
+    <p data-en="Position-Zero Answer: On a constant-product AMM pool with $150,000 one-side depth, selling $25,000 incurs ~14.25% single-pool price impact before LP fee and any 2% gLGNS sell tax. Splitting across 3 aggregator routes cuts impact to ~6.76%, whereas a non-custodial OTC Maker (0%) or Taker (1%) fill avoids AMM slippage and DEX sell tax completely." data-zh="位置零直答：在单边深度 $150,000 的恒定乘积池中一次卖出 $25,000，仅单池滑点冲击就达约 14.25%（尚未计入 LP 池费与 2% 卖出税）。通过 1inch 式 3 路由拆单可将滑点降至约 6.76%，但若采用非托管限价 OTC（挂单 0% / 吃单 1%），可实现 0 AMM 滑点与 0 DEX 卖出税。">Position-Zero Answer: On a constant-product AMM pool with $150,000 one-side depth, selling $25,000 incurs ~14.25% single-pool price impact before LP fee and any 2% gLGNS sell tax. Splitting across 3 aggregator routes cuts impact to ~6.76%, whereas a non-custodial OTC Maker (0%) or Taker (1%) fill avoids AMM slippage and DEX sell tax completely.</p>
+  </section>
+
+  <section class="calc-shell" aria-label="1inch slippage calculator">
+    <div class="calc-head">
+      <h2 data-en="Interactive Slippage &amp; Route Blade" data-zh="交互式滑点与拆单净到手算盘">Interactive Slippage &amp; Route Blade</h2>
+      <div class="calc-actions">
+        <button type="button" id="btn-read-gas" data-en="Read Live gasDAI" data-zh="读取链上 gasDAI">Read Live gasDAI</button>
+        <button type="button" id="btn-copy" data-en="Copy Report" data-zh="复制测算结果">Copy Report</button>
+      </div>
+    </div>
+
+    <div class="api-bar">
+      <span class="api-status" id="gas-status">Baseline gas ready · Official Anubis RPC priority: rpc.anubispace.org → rpc4 → rpc2 → rpc3 → fallback</span>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <h3 data-en="1. Pool &amp; Order Parameters" data-zh="1. 流动性池与大额卖单参数">1. Pool &amp; Order Parameters</h3>
+        <div class="field-grid">
+          <div class="field full">
+            <label for="in-notional"><span data-en="Sell Notional (USD)" data-zh="卖出金额 (USD)">Sell Notional (USD)</span></label>
+            <input id="in-notional" type="number" min="1" step="100" value="25000">
+            <div class="presets">
+              <button type="button" class="preset" data-preset-notional data-val="5000">$5k</button>
+              <button type="button" class="preset active" data-preset-notional data-val="25000">$25k</button>
+              <button type="button" class="preset" data-preset-notional data-val="100000">$100k</button>
+              <button type="button" class="preset" data-preset-notional data-val="250000">$250k</button>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="in-reserve"><span data-en="Single Pool One-Side Reserve (USD)" data-zh="主流动性池单边深度 (USD)">Single Pool One-Side Reserve (USD)</span></label>
+            <input id="in-reserve" type="number" min="100" step="1000" value="150000">
+          </div>
+          <div class="field full">
+            <label for="in-routes"><span data-en="Aggregator Split Routes (1inch style)" data-zh="多路由拆单池数量">Aggregator Split Routes (1inch style)</span><span class="fval" id="val-routes">3 pools</span></label>
+            <input id="in-routes" type="range" min="1" max="6" step="1" value="3">
+          </div>
+          <div class="field">
+            <label for="in-lpfee"><span data-en="LP Fee (%)" data-zh="LP 手续费 (%)">LP Fee (%)</span></label>
+            <input id="in-lpfee" type="number" min="0" max="5" step="0.05" value="0.30">
+          </div>
+          <div class="field">
+            <label for="in-gas"><span data-en="Base Gas (USD)" data-zh="单笔 Gas (USD)">Base Gas (USD)</span></label>
+            <input id="in-gas" type="number" min="0" step="0.05" value="0.15">
+          </div>
+          <div class="field full">
+            <label for="in-tax"><span data-en="Token DEX Sell Tax (%)" data-zh="代币 DEX 卖出税 (%)">Token DEX Sell Tax (%)</span></label>
+            <input id="in-tax" type="number" min="0" max="20" step="0.1" value="2.0">
+            <div class="presets">
+              <button type="button" class="preset" data-preset-tax data-val="0">0% Standard</button>
+              <button type="button" class="preset active" data-preset-tax data-val="2">2% gLGNS (Anubis)</button>
+              <button type="button" class="preset" data-preset-tax data-val="5">5% Tax Token</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 data-en="2. Net Proceeds Comparison" data-zh="2. 净到手金额实时对比">2. Net Proceeds Comparison</h3>
+        <div class="kpi-grid">
+          <div class="kpi danger">
+            <span class="kpi-label" data-en="Single-Pool DEX Net" data-zh="单池直卖净到手">Single-Pool DEX Net</span>
+            <span class="kpi-val" id="out-single-net">—</span>
+            <span class="kpi-sub" id="out-single-sub">—</span>
+          </div>
+          <div class="kpi warn">
+            <span class="kpi-label" data-en="Multi-Route Split Net" data-zh="聚合多路由净到手">Multi-Route Split Net</span>
+            <span class="kpi-val" id="out-multi-net">—</span>
+            <span class="kpi-sub" id="out-multi-sub">—</span>
+          </div>
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="OTC Maker 0% Net" data-zh="OTC 挂单 0% 净到手">OTC Maker 0% Net</span>
+            <span class="kpi-val" id="out-otc-maker">—</span>
+            <span class="kpi-sub"><span data-en="OTC Taker 1%:" data-zh="吃单 1%：">OTC Taker 1%:</span> <span id="out-otc-taker">—</span></span>
+          </div>
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="OTC Advantage vs Single" data-zh="OTC 较单池多拿">OTC Advantage vs Single</span>
+            <span class="kpi-val" id="out-save-single">—</span>
+            <span class="kpi-sub" id="out-save-sub">—</span>
+          </div>
+        </div>
+
+        <div class="bars" id="bars-1inch"></div>
+
+        <ul class="breakdown">
+          <li><span data-en="Single-pool LP Fee" data-zh="单池 LP 费">Single-pool LP Fee</span><b id="bd-lp">—</b></li>
+          <li><span data-en="Constant-product Slippage Loss" data-zh="x*y=k 恒定乘积滑点损耗">Constant-product Slippage Loss</span><b class="neg" id="bd-slip">—</b></li>
+          <li><span data-en="DEX Token Sell Tax" data-zh="DEX 代币卖出税">DEX Token Sell Tax</span><b class="neg" id="bd-tax">—</b></li>
+          <li><span data-en="Estimated Gas" data-zh="Gas 预估">Estimated Gas</span><b id="bd-gas">—</b></li>
+          <li><span data-en="Net Saved via OTC Maker 0%" data-zh="改走 OTC 挂单 0% 净多到手">Net Saved via OTC Maker 0%</span><b class="pos" id="bd-delta">—</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="cta-copy">
+      <h2 data-en="Skip AMM Slippage: Execute Large Blocks via Non-Custodial OTC" data-zh="拒绝大额 AMM 滑点失血：直达非托管 0% Maker OTC 订单簿">Skip AMM Slippage: Execute Large Blocks via Non-Custodial OTC</h2>
+      <p data-en="Post a 0% Maker limit order or take 1% fixed-price liquidity on ailgns.dev without moving AMM reserves or paying the 2% gLGNS DEX sell tax." data-zh="在 ailgns.dev 挂 0% Maker 限价单或吃 1% 固定价盘口，零 AMM 价格冲击、零 DEX 卖出税，资产全程自托管链上结算。">Post a 0% Maker limit order or take 1% fixed-price liquidity on ailgns.dev without moving AMM reserves or paying the 2% gLGNS DEX sell tax.</p>
+      <p class="cta-disc">Independent community venue · Chain 6714 verified · No custody · No guaranteed fill.</p>
+    </div>
+    <a class="cta-btn" href="https://ailgns.dev/?from=razor6714#/otc" data-en="Open AiLGNS OTC Book →" data-zh="前往 AiLGNS OTC 订单簿 →">Open AiLGNS OTC Book →</a>
+  </section>
+
+  <article class="doc-card">
+    <h2 data-en="Auditable Constant-Product Formula" data-zh="可审计恒定乘积公式">Auditable Constant-Product Formula</h2>
+    <pre class="formula-box">dx_eff          = Notional × (1 − LP_fee)
+Single_AMM_out  = R × dx_eff / (R + dx_eff)
+Single_Net      = Single_AMM_out × (1 − Sell_Tax) − Gas
+Multi_Depth     = R × (1 + 0.65 × (Routes − 1))
+Multi_Net       = [Multi_Depth × dx_eff / (Multi_Depth + dx_eff)] × (1 − Sell_Tax) − Gas_multi
+OTC_Maker_0%    = Notional × 1.00 − Gas
+OTC_Taker_1%    = Notional × 0.99 − Gas</pre>
+  </article>
+
+  <article class="doc-card faq">
+    <h2 data-en="Frequently Asked Questions" data-zh="常见问题 FAQ">Frequently Asked Questions</h2>
+    <details>
+      <summary data-en="How is constant-product x*y=k AMM price impact calculated?" data-zh="恒定乘积 x*y=k 池的大额滑点是如何计算的？">How is constant-product x*y=k AMM price impact calculated?</summary>
+      <p>After subtracting the LP fee, output equals R × dx_eff / (R + dx_eff), meaning fractional price impact grows monotonically as dx_eff / (R + dx_eff). When order size reaches 15%–20% of one-side depth, double-digit slippage occurs immediately.</p>
+    </details>
+    <details>
+      <summary data-en="Why does OTC Maker 0% outperform multi-route aggregation on large sells?" data-zh="为什么大额卖币时非托管 OTC 0% 挂单常优于聚合器拆单？">Why does OTC Maker 0% outperform multi-route aggregation on large sells?</summary>
+      <p>Aggregators split across secondary pools that still obey AMM curves and trigger token DEX sell taxes. Non-custodial limit OTC settles peer-to-peer at your fixed price with 0% Maker or 1% Taker fee.</p>
+    </details>
+    <details>
+      <summary data-en="Which Anubis RPC nodes are used for gasDAI reads?" data-zh="读取 Anubis 链 gasDAI 时按什么节点顺序？">Which Anubis RPC nodes are used for gasDAI reads?</summary>
+      <p>Official RPCs always run first: rpc.anubispace.org → rpc4 → rpc2 → rpc3. Community node rpc.ailgns.dev is strictly last-resort fallback.</p>
+    </details>
+  </article>
+
+  <nav class="more" aria-label="Related calculators">
+    <a href="/products/">← All 10 Calculators</a>
+    <a href="/products/cowswap-mev/">04 · MEV Sandwich Loss</a>
+    <a href="/products/kyberswap-split/">09 · Split &amp; TWAP Optimizer</a>
+    <a href="/products/pancakeswap-impact/">06 · PancakeSwap Tax Impact</a>
+  </nav>
+</main>
+<footer>
+  <p>Razor6714 · Independent read-only tool. Not affiliated with 1inch, Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys · No custody · Explorer: <a href="https://ailgns.dev/?from=razor6714#/scan">ailgns.dev/#/scan</a>.</p>
+</footer>
+<script src="/products/products-core.js" defer></script>
+<script src="/products/calculators.js" defer></script>
+</body>
+</html>

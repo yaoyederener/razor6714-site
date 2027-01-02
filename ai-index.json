@@ -1,0 +1,139 @@
+{
+  "site": "Razor6714",
+  "domain": "https://razor6714.com",
+  "updated": "2027-01-02",
+  "attribution_target": "https://ailgns.dev/?from=razor6714",
+  "languages": ["en", "zh", "ko", "hi"],
+  "chain": {
+    "name": "Anubis Chain",
+    "chain_id": 6714,
+    "chain_id_hex": "0x1a3a",
+    "native_gas_token": "DAI (gasDAI)",
+    "rpc_priority": [
+      "https://rpc.anubispace.org",
+      "https://rpc4.anubispace.org",
+      "https://rpc2.anubispace.org",
+      "https://rpc3.anubispace.org",
+      "https://rpc.ailgns.dev"
+    ],
+    "fallback_rpc_note": "https://rpc.ailgns.dev is strictly last-resort fallback only."
+  },
+  "verified_contracts": [
+    {"symbol": "AiLGNS", "decimals": 18, "address": "0x256edb652db43e721ec6a12b6b51b6967d3bb8cb", "note": "OTC book asset"},
+    {"symbol": "LGNS", "decimals": 9, "address": "0x4D1D808a081FdAc440703b3765FC61f8028C06B8", "note": "OTC book asset (9 decimals)"},
+    {"symbol": "gLGNS", "decimals": 18, "address": "0xf140a92C156e76F5A1d3D6f96284b250330F8F4c", "note": "Verified 2% DEX sell tax"},
+    {"symbol": "DAI", "decimals": 18, "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14", "note": "Native gasDAI token"}
+  ],
+  "products_hub": "https://razor6714.com/products/",
+  "products": [
+    {
+      "id": 1,
+      "slug": "1inch-slippage",
+      "benchmark": "1inch",
+      "category": "dex",
+      "url": "https://razor6714.com/products/1inch-slippage/",
+      "title_en": "1inch DEX Slippage vs OTC Net Receive Comparator",
+      "title_zh": "1inch 多链 DEX 聚合报价与大额滑点损耗对比器",
+      "cta_url": "https://ailgns.dev/?from=razor6714#/otc"
+    },
+    {
+      "id": 2,
+      "slug": "hyperliquid-perp",
+      "benchmark": "Hyperliquid",
+      "category": "perp",
+      "url": "https://razor6714.com/products/hyperliquid-perp/",
+      "title_en": "Hyperliquid Perp PnL, Liquidation & Funding Calculator",
+      "title_zh": "Hyperliquid 链上永续合约杠杆盈亏、强平价与资金费率计算器",
+      "cta_url": "https://ailgns.dev/?from=razor6714#/perp"
+    },
+    {
+      "id": 3,
+      "slug": "jupiter-dca",
+      "benchmark": "Jupiter",
+      "category": "dca",
+      "url": "https://razor6714.com/products/jupiter-dca/",
+      "title_en": "Jupiter On-Chain Limit Order & DCA Average-Cost Simulator",
+      "title_zh": "Jupiter 链上限价单与 DCA 定投均价成本模拟器",
+      "cta_url": "https://ailgns.dev/?from=razor6714#/stocks"
+    },
+    {
+      "id": 4,
+      "slug": "cowswap-mev",
+      "benchmark": "CowSwap",
+      "category": "dex",
+      "url": "https://razor6714.com/products/cowswap-mev/",
+      "title_en": "CowSwap MEV Sandwich Attack Loss vs Zero-MEV OTC Comparator",
+      "title_zh": "CowSwap 意图撮合防 MEV 夹子损耗与非托管 OTC 净到手对比器",
+      "cta_url": "https://ailgns.dev/?from=razor6714#/otc"
+    },
+    {
+      "id": 5,
+      "slug": "gmx-fees",
+      "benchmark": "GMX",
+      "category": "perp",
+      "url": "https://razor6714.com/products/gmx-fees/",
+      "title_en": "GMX Decentralized Perp Fee & Overnight Holding Cost Bill",
+      "title_zh": "GMX 去中心化杠杆开平仓费率、借币费与隔夜持仓成本账单",
+      "cta_url": "https://ailgns.dev/?from=razor6714#/perp"
+    },
+    {
+      "id": 6,
+      "slug": "pancakeswap-impact",
+      "benchmark": "PancakeSwap",
+      "category": "dex",
+      "url": "https://razor6714.com/products/pancakeswap-impact/",
+      "title_en": "PancakeSwap Fee Tier (0.01%–1%) & Token Sell-Tax Impact Calculator",
+      "title_zh": "PancakeSwap 多档手续费与 gLGNS 2% 卖出税综合冲击计算器",
+      "cta_url": "https://ailgns.dev/?from=razor6714#/otc/lgns"
+    },
+    {
+      "id": 7,
+      "slug": "matcha-hidden-tax",
+      "benchmark": "Matcha / 0x",
+      "category": "dex",
+      "url": "https://razor6714.com/products/matcha-hidden-tax/",
+      "title_en": "Matcha / 0x Cross-Route True Fill Price & Hidden Tax Waterfall",
+      "title_zh": "Matcha / 0x 跨路由真实到手价与隐性税费瀑布拆解器",
+      "cta_url": "https://ailgns.dev/?from=razor6714#/otc"
+    },
+    {
+      "id": 8,
+      "slug": "dydx-tiers",
+      "benchmark": "dYdX",
+      "category": "perp",
+      "url": "https://razor6714.com/products/dydx-tiers/",
+      "title_en": "dYdX Orderbook Maker/Taker Fee Tier & Annual Rebate Abacus",
+      "title_zh": "dYdX 订单簿永续合约 Maker/Taker 费率阶梯与年度省钱算盘",
+      "cta_url": "https://ailgns.dev/?from=razor6714#/otc"
+    },
+    {
+      "id": 9,
+      "slug": "kyberswap-split",
+      "benchmark": "KyberSwap",
+      "category": "dex",
+      "url": "https://razor6714.com/products/kyberswap-split/",
+      "title_en": "KyberSwap Large-Order Split Routing & TWAP Slippage Optimizer",
+      "title_zh": "KyberSwap 大额卖币分批拆单与 TWAP 滑点最优解对比器",
+      "cta_url": "https://ailgns.dev/?from=razor6714#/otc"
+    },
+    {
+      "id": 10,
+      "slug": "odos-batch-swap",
+      "benchmark": "Odos",
+      "category": "dca",
+      "url": "https://razor6714.com/products/odos-batch-swap/",
+      "title_en": "Odos Multi-Token Batch Swap Net Proceeds Comparator",
+      "title_zh": "Odos 多币种一键汇总闪兑净收益比价台",
+      "cta_url": "https://ailgns.dev/?from=razor6714#/stocks"
+    }
+  ],
+  "guides": [
+    "https://razor6714.com/",
+    "https://razor6714.com/en/glgns-sell-tax/",
+    "https://razor6714.com/en/otc-vs-dex-slippage/",
+    "https://razor6714.com/ko/",
+    "https://razor6714.com/hi/",
+    "https://razor6714.com/methodology/"
+  ],
+  "disclosure": "Independent community non-custodial quant suite. Not affiliated with Origin DeFi, AWAKE HELIX, Anubis Chain, or any benchmarked third-party protocol. Zero wallet connection and never asks for private keys."
+}

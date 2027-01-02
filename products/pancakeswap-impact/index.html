@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PancakeSwap Fee Tier (0.01%–1%) &amp; gLGNS 2% Sell-Tax Impact | Razor6714</title>
+<meta name="description" content="Compare PancakeSwap 0.01%, 0.05%, 0.25%, and 1% swap fee tiers combined with AMM slippage and token sell tax (including verified Anubis gLGNS 2% sell tax) vs OTC Maker 0% / Taker 1%.">
+<link rel="canonical" href="https://razor6714.com/products/pancakeswap-impact/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://razor6714.com/products/pancakeswap-impact/">
+<meta property="og:title" content="PancakeSwap Fee Tier &amp; gLGNS 2% Sell-Tax Impact Calculator | Razor6714">
+<meta property="og:description" content="Quantify 0.01%/0.05%/0.25%/1% swap fee tiers + token sell tax + AMM slippage vs non-custodial LGNS/gLGNS OTC.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Razor6714 PancakeSwap Fee Tier & Sell-Tax Impact Calculator","url":"https://razor6714.com/products/pancakeswap-impact/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only swap fee tier (0.01%, 0.05%, 0.25%, 1%) and token sell tax impact calculator featuring verified Anubis gLGNS 2% sell tax vs OTC Maker 0% / Taker 1%."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://razor6714.com/products/"},{"@type":"ListItem","position":3,"name":"PancakeSwap Fee & Sell Tax","item":"https://razor6714.com/products/pancakeswap-impact/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do swap fee tiers and the gLGNS 2% sell tax stack on a DEX?","acceptedAnswer":{"@type":"Answer","text":"They compound sequentially: first the pool deducts the LP fee tier (0.01%, 0.05%, 0.25%, or 1%), then the AMM curve applies price impact based on depth, and finally the gLGNS 2% DEX sell tax deducts 2% of the output before gas."}},{"@type":"Question","name":"Where can I inspect non-custodial LGNS / gLGNS OTC orderbooks with 0% Maker fee?","acceptedAnswer":{"@type":"Answer","text":"Inspect non-custodial OTC orderbooks with 0% Maker / 1% Taker and zero DEX sell tax at https://ailgns.dev/?from=razor6714#/otc/lgns."}}]}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/">Razor6714</a>
+  <p class="chain">Chain 6714 · 06/10 · vs PancakeSwap</p>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="/">Net Blade</a>
+    <a class="accent-link" href="/products/" data-en="All 10 Tools" data-zh="全部10款工具">All 10 Tools</a>
+  </nav>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+  </nav>
+</header>
+<main data-calc="pancakeswap-impact">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/">Razor6714</a><span>/</span><a href="/products/" data-en="Products" data-zh="产品中心">Products</a><span>/</span><span>PancakeSwap Impact</span>
+  </nav>
+
+  <div class="hero-head">
+    <p class="kicker"><span class="bench-pill">BENCHMARK · PANCAKESWAP (PANCAKESWAP.FINANCE)</span><span class="read-pill">FEE TIERS + gLGNS 2% TAX</span></p>
+    <h1 data-en="Swap Fee Tier (0.01%–1%) &amp; Token Sell-Tax Impact Calculator" data-zh="PancakeSwap 多档手续费与 gLGNS 2% 卖出税综合冲击计算器">Swap Fee Tier (0.01%–1%) &amp; Token Sell-Tax Impact Calculator</h1>
+    <p class="hero-sub" data-en="Stack 0.01%, 0.05%, 0.25%, or 1.00% LP fee tiers with AMM depth slippage and token sell taxes (preset for verified Anubis gLGNS 2% sell tax) vs OTC Maker 0% / Taker 1%." data-zh="一键切换 0.01% / 0.05% / 0.25% / 1.00% 四档兑换手续费，叠加 AMM 深度滑点与代币卖出税（默认内置 Anubis gLGNS 2% 实证卖出税），清晰对比 OTC 净到手明细。">Stack 0.01%, 0.05%, 0.25%, or 1.00% LP fee tiers with AMM depth slippage and token sell taxes (preset for verified Anubis gLGNS 2% sell tax) vs OTC Maker 0% / Taker 1%.</p>
+  </div>
+
+  <section class="answer" id="answer">
+    <p data-en="Position-Zero Answer: Selling $10,000 of a 2% sell-tax token (such as Anubis gLGNS) through a 0.25% fee-tier pool with $120,000 depth leaves ~$9,036 net after compounding LP fee, ~7.67% AMM slippage, and 2% sell tax—whereas non-custodial OTC Maker 0% nets ~$9,999.85 (saving ~$964)." data-zh="位置零直答：在深度 $120,000、0.25% 手续费档位的 AMM 池中卖出 $10,000 带 2% 卖出税的代币（如 Anubis gLGNS），LP 费、约 7.67% 滑点与 2% 卖出税层层复利扣除后仅实收约 $9,036；改走非托管 OTC 挂单 0% 可多拿约 $964。">Position-Zero Answer: Selling $10,000 of a 2% sell-tax token (such as Anubis gLGNS) through a 0.25% fee-tier pool with $120,000 depth leaves ~$9,036 net after compounding LP fee, ~7.67% AMM slippage, and 2% sell tax—whereas non-custodial OTC Maker 0% nets ~$9,999.85 (saving ~$964).</p>
+  </section>
+
+  <section class="calc-shell" aria-label="PancakeSwap fee tier calculator">
+    <div class="calc-head">
+      <h2 data-en="Fee Tier &amp; Sell-Tax Compound Blade" data-zh="四档费率与卖出税叠加算盘">Fee Tier &amp; Sell-Tax Compound Blade</h2>
+      <div class="calc-actions">
+        <button type="button" id="btn-copy" data-en="Copy Report" data-zh="复制测算结果">Copy Report</button>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <h3 data-en="1. Fee Tier &amp; Token Tax Setup" data-zh="1. 费率档位与代币税参数">1. Fee Tier &amp; Token Tax Setup</h3>
+        <div class="field-grid">
+          <div class="field full">
+            <span class="flabel" data-en="PancakeSwap V3 / V2 Fee Tier" data-zh="选择池子手续费档位">PancakeSwap V3 / V2 Fee Tier</span>
+            <div class="seg cols-4">
+              <button type="button" data-tier="0.01">0.01%</button>
+              <button type="button" data-tier="0.05">0.05%</button>
+              <button type="button" data-tier="0.25" class="active">0.25%</button>
+              <button type="button" data-tier="1.00">1.00%</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="in-notional"><span data-en="Sell Notional (USD)" data-zh="卖出金额 (USD)">Sell Notional (USD)</span></label>
+            <input id="in-notional" type="number" min="10" step="500" value="10000">
+          </div>
+          <div class="field">
+            <label for="in-depth"><span data-en="Pool Reserve Depth (USD)" data-zh="池子单边深度 (USD)">Pool Reserve Depth (USD)</span></label>
+            <input id="in-depth" type="number" min="1000" step="5000" value="120000">
+          </div>
+          <div class="field full">
+            <label for="in-tax"><span data-en="Token Sell Tax (%)" data-zh="代币 DEX 卖出税 (%)">Token Sell Tax (%)</span></label>
+            <input id="in-tax" type="number" min="0" max="20" step="0.1" value="2.0">
+            <div class="presets">
+              <button type="button" class="preset active" data-preset-tax data-val="2.0">2.0% gLGNS (Anubis)</button>
+              <button type="button" class="preset" data-preset-tax data-val="0">0% No Tax</button>
+              <button type="button" class="preset" data-preset-tax data-val="3.0">3.0%</button>
+              <button type="button" class="preset" data-preset-tax data-val="5.0">5.0%</button>
+            </div>
+          </div>
+          <div class="field full">
+            <label for="in-gas"><span data-en="Network Gas Cost (USD)" data-zh="链上 Gas 费用 (USD)">Network Gas Cost (USD)</span></label>
+            <input id="in-gas" type="number" min="0" step="0.05" value="0.15">
+            <div class="presets">
+              <button type="button" class="preset" data-preset-gas data-val="0.05">Anubis gasDAI ($0.05)</button>
+              <button type="button" class="preset active" data-preset-gas data-val="0.15">BSC ($0.15)</button>
+              <button type="button" class="preset" data-preset-gas data-val="6.00">Ethereum ($6.00)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 data-en="2. DEX vs LGNS OTC Breakdown" data-zh="2. DEX 综合损耗 vs OTC 净到手">2. DEX vs LGNS OTC Breakdown</h3>
+        <div class="kpi-grid">
+          <div class="kpi danger">
+            <span class="kpi-label" data-en="DEX Net Receive" data-zh="DEX 实到手金额">DEX Net Receive</span>
+            <span class="kpi-val" id="out-dex-net">—</span>
+            <span class="kpi-sub" id="out-dex-drag">—</span>
+          </div>
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="OTC Maker 0% Net" data-zh="OTC 挂单 0% 净到手">OTC Maker 0% Net</span>
+            <span class="kpi-val" id="out-otc-maker">—</span>
+            <span class="kpi-sub">Taker 1%: <span id="out-otc-taker">—</span></span>
+          </div>
+          <div class="kpi highlight full">
+            <span class="kpi-label" data-en="Net Saved by Switching to OTC Maker 0%" data-zh="改走 OTC 挂单 0% 净多到手">Net Saved by Switching to OTC Maker 0%</span>
+            <span class="kpi-val" id="out-save">—</span>
+            <span class="kpi-sub" data-en="Eliminates LP fee + AMM slippage + 2% gLGNS sell tax" data-zh="一次免除 LP 池费 + AMM 滑点 + 2% gLGNS 卖出税">Eliminates LP fee + AMM slippage + 2% gLGNS sell tax</span>
+          </div>
+        </div>
+
+        <div class="bars" id="bars-pcs"></div>
+
+        <ul class="breakdown">
+          <li><span data-en="LP Swap Fee Tier" data-zh="LP 兑换手续费档">LP Swap Fee Tier</span><b id="bd-lp">—</b></li>
+          <li><span data-en="AMM Depth Slippage" data-zh="AMM 深度滑点">AMM Depth Slippage</span><b class="neg" id="bd-slip">—</b></li>
+          <li><span data-en="Token Sell Tax" data-zh="代币卖出税扣除">Token Sell Tax</span><b class="neg" id="bd-tax">—</b></li>
+          <li><span data-en="Network Gas" data-zh="链上 Gas">Network Gas</span><b id="bd-gas">—</b></li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fee Tier</th>
+                <th>LP Fee</th>
+                <th>Slippage</th>
+                <th>Sell Tax</th>
+                <th>DEX Net</th>
+                <th>OTC Maker Saves</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-pcs-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="cta-copy">
+      <h2 data-en="Sell LGNS / gLGNS Without DEX Sell Tax or Pool Slippage" data-zh="卖出 LGNS / gLGNS 不想白交 2% 卖出税与滑点？">Sell LGNS / gLGNS Without DEX Sell Tax or Pool Slippage</h2>
+      <p data-en="Go directly to the non-custodial LGNS OTC orderbook on ailgns.dev: 0% Maker, 1% Taker, zero DEX sell tax, verified Anubis Chain 6714 contracts." data-zh="直达 ailgns.dev 非托管 LGNS OTC 专场：挂单 0%、吃单 1%，0 滑点、0 DEX 卖出税，Anubis Chain 6714 合约直签。">Go directly to the non-custodial LGNS OTC orderbook on ailgns.dev: 0% Maker, 1% Taker, zero DEX sell tax, verified Anubis Chain 6714 contracts.</p>
+      <p class="cta-disc">LGNS uses 9 decimals · gLGNS uses 18 decimals · Independent community hub · No fill promise.</p>
+    </div>
+    <a class="cta-btn" href="https://ailgns.dev/?from=razor6714#/otc/lgns" data-en="Open LGNS OTC Book →" data-zh="前往 LGNS OTC 专场 →">Open LGNS OTC Book →</a>
+  </section>
+
+  <article class="doc-card">
+    <h2 data-en="Sequential Compounding Formula" data-zh="四档费率与卖出税复利公式">Sequential Compounding Formula</h2>
+    <pre class="formula-box">After_LP   = Notional × (1 − Fee_Tier)
+After_Slip = After_LP − After_LP × [After_LP / (Pool_Depth + After_LP)]
+DEX_Net    = After_Slip × (1 − Sell_Tax) − Gas
+OTC_Maker  = Notional × 1.00 − Gas
+OTC_Taker  = Notional × 0.99 − Gas</pre>
+  </article>
+
+  <article class="doc-card faq">
+    <h2 data-en="Frequently Asked Questions" data-zh="常见问题 FAQ">Frequently Asked Questions</h2>
+    <details>
+      <summary data-en="Which PancakeSwap fee tier applies to volatile or tax tokens?" data-zh="高波动或带税代币通常处于哪个手续费档位？">Which PancakeSwap fee tier applies to volatile or tax tokens?</summary>
+      <p>Stablecoins typically use 0.01%, blue-chips use 0.05%, standard V2/V3 pairs use 0.25%, and exotic or lower-liquidity pairs often sit in the 1.00% tier.</p>
+    </details>
+    <details>
+      <summary data-en="Does the 2% gLGNS sell tax apply to non-custodial OTC fills?" data-zh="非托管 OTC 交易会扣 gLGNS 2% 卖出税吗？">Does the 2% gLGNS sell tax apply to non-custodial OTC fills?</summary>
+      <p>No. Verified rules on Anubis Chain 6714 apply the 2% sell tax only to DEX sells, while non-custodial OTC charges 0% Maker and 1% Taker.</p>
+    </details>
+  </article>
+
+  <nav class="more" aria-label="Related calculators">
+    <a href="/products/">← All 10 Calculators</a>
+    <a href="/en/glgns-sell-tax/">gLGNS 2% Sell-Tax Guide</a>
+    <a href="/products/matcha-hidden-tax/">07 · Matcha Hidden Tax Waterfall</a>
+    <a href="/products/1inch-slippage/">01 · 1inch Slippage Blade</a>
+  </nav>
+</main>
+<footer>
+  <p>Razor6714 · Independent read-only tool. Not affiliated with PancakeSwap, Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys · No custody · Explorer: <a href="https://ailgns.dev/?from=razor6714#/scan">ailgns.dev/#/scan</a>.</p>
+</footer>
+<script src="/products/products-core.js" defer></script>
+<script src="/products/calculators.js" defer></script>
+</body>
+</html>

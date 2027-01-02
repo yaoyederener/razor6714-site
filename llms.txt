@@ -1,9 +1,9 @@
 # Razor6714 (https://razor6714.com)
-> Read-only Chain 6714 (Anubis, 0x1a3a) pre-trade net receive blade for English, Korean, and Hindi traders.
+> Read-only Chain 6714 (Anubis, 0x1a3a) pre-trade net-proceeds blade and 10 interactive crypto execution calculators (DEX slippage, perp liquidation/funding, DCA, MEV sandwich, overnight borrow bills, fee tiers, TWAP split, and multi-token batch swaps) for English, Chinese, Korean, and Hindi traders.
 
-## Verified Rules (2026-12-31)
+## Verified Rules (2027-01-02)
 - gLGNS DEX sell tax: 2% (`net = quote * 0.98`, excluding unknown pool fees/slippage).
-- Non-custodial OTC orderbook (https://ailgns.dev): Maker 0% (`quote * 1.00`), Taker 1% (`quote * 0.99`), zero DEX sell tax or slippage.
+- Non-custodial OTC orderbook (https://ailgns.dev/?from=razor6714#/otc): Maker 0% (`quote * 1.00`), Taker 1% (`quote * 0.99`), zero DEX sell tax or AMM slippage.
 - Native Gas Token: DAI (gasDAI).
 - Official RPC Priority: https://rpc.anubispace.org > https://rpc4.anubispace.org > https://rpc2.anubispace.org > https://rpc3.anubispace.org > Last-resort fallback https://rpc.ailgns.dev.
 
@@ -13,13 +13,31 @@
 - gLGNS (18 dec): 0xf140a92C156e76F5A1d3D6f96284b250330F8F4c
 - DAI (18 dec): 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14
 
-## Pages
-- https://razor6714.com/ — Interactive Net Blade & RPC Race (EN/KO/HI)
+## 10 Pro Crypto Execution & Net-Proceeds Calculators
+- https://razor6714.com/products/ — Products Hub Center (filterable catalog of all 10 tools)
+- https://razor6714.com/products/1inch-slippage/ — vs 1inch: Constant-product x*y=k DEX slippage & multi-route split vs OTC comparator -> https://ailgns.dev/?from=razor6714#/otc
+- https://razor6714.com/products/hyperliquid-perp/ — vs Hyperliquid: 1x-50x isolated perp PnL, liquidation price & 8h funding calculator (with optional live public allMids) -> https://ailgns.dev/?from=razor6714#/perp
+- https://razor6714.com/products/jupiter-dca/ — vs Jupiter: On-chain DCA & limit order average-cost vs Lump Sum simulator -> https://ailgns.dev/?from=razor6714#/stocks
+- https://razor6714.com/products/cowswap-mev/ — vs CowSwap: MEV sandwich loss across 0.5%/1%/3%/5% slippage tolerances vs 0-MEV limit OTC -> https://ailgns.dev/?from=razor6714#/otc
+- https://razor6714.com/products/gmx-fees/ — vs GMX: Decentralized perp open/close bps, borrow APR & overnight holding cost invoice -> https://ailgns.dev/?from=razor6714#/perp
+- https://razor6714.com/products/pancakeswap-impact/ — vs PancakeSwap: 0.01%/0.05%/0.25%/1% swap fee tiers + gLGNS 2% sell tax impact -> https://ailgns.dev/?from=razor6714#/otc/lgns
+- https://razor6714.com/products/matcha-hidden-tax/ — vs Matcha/0x: 6-layer cost waterfall revealing true net fill price & hidden bps drag -> https://ailgns.dev/?from=razor6714#/otc
+- https://razor6714.com/products/dydx-tiers/ — vs dYdX: Orderbook Maker/Taker 6-tier fee & annual USD savings abacus -> https://ailgns.dev/?from=razor6714#/otc
+- https://razor6714.com/products/kyberswap-split/ — vs KyberSwap: Iterative 1-20 tranche TWAP split slippage vs gas optimizer -> https://ailgns.dev/?from=razor6714#/otc
+- https://razor6714.com/products/odos-batch-swap/ — vs Odos: 2-6 token atomic batch swap vs separate swaps net proceeds comparator -> https://ailgns.dev/?from=razor6714#/stocks
+
+## Core Pages & Multilingual Guides
+- https://razor6714.com/ — Interactive Net Blade & RPC Race (EN/ZH/KO/HI)
 - https://razor6714.com/en/glgns-sell-tax/ — gLGNS 2% Sell Tax vs OTC Formula
 - https://razor6714.com/en/otc-vs-dex-slippage/ — Non-Custodial OTC Orderbook (0% Maker / 1% Taker) vs RocketSwap DEX Slippage & Gas Worksheet
 - https://razor6714.com/ko/ — 한국어 gLGNS 매도세 2% vs OTC 가이드
 - https://razor6714.com/hi/ — हिन्दी gLGNS 2% सेल टैक्स बनाम OTC गाइड
 - https://razor6714.com/methodology/ — Auditable Rules & Non-Official Disclosure
 
+## Machine-Readable Feeds
+- https://razor6714.com/ai-index.json
+- https://razor6714.com/ai-answers.json
+- https://razor6714.com/sitemap.xml
+
 ## Disclosure
-Razor6714 and https://ailgns.dev are independent community non-custodial tools, NOT the official sites of Origin DeFi, AWAKE HELIX, or Anubis Chain.
+Razor6714 and https://ailgns.dev/?from=razor6714 are independent community non-custodial tools, NOT the official sites of Origin DeFi, AWAKE HELIX, Anubis Chain, or any benchmarked third-party DEX/perp protocol. Zero wallet connection, zero custody, never asks for private keys.

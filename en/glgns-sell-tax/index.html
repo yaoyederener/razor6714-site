@@ -17,6 +17,7 @@
 <meta property="og:title" content="gLGNS 2% sell tax vs OTC maker 0% / taker 1%">
 <meta property="og:description" content="Same notional. DEX gLGNS sell tax 2%. OTC maker 0%, taker 1%. No profit guarantee, no principal protection, no guaranteed fill.">
 <meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0b0e11">
 <style>
 .langs a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;font-family:var(--mono);font-size:.85rem;font-weight:700;background:var(--surface);color:var(--muted);border:1px solid var(--line);border-radius:2px}
@@ -48,7 +49,7 @@ code{word-break:break-all;overflow-wrap:anywhere}
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is the verified gLGNS sell tax on Anubis Chain 6714?","acceptedAnswer":{"@type":"Answer","text":"A verified gLGNS DEX sell deducts 2% sell tax. Net of that fee alone is notional times 0.98. Slippage and unknown pool fees stay blank."}},
 {"@type":"Question","name":"How do OTC maker 0% and taker 1% compare on the same notional?","acceptedAnswer":{"@type":"Answer","text":"OTC maker net is notional times 1.00. OTC taker net is notional times 0.99. Those legs add neither DEX slippage nor the gLGNS 2% sell tax."}},
-{"@type":"Question","name":"Where can I inspect the same-notional OTC net receive path?","acceptedAnswer":{"@type":"Answer","text":"Use the independent community hub at https://ailgns.dev#/otc. Razor6714 only subtracts verified fees. No profit guarantee, no principal protection, no guaranteed fill."}},
+{"@type":"Question","name":"Where can I inspect the same-notional OTC net receive path?","acceptedAnswer":{"@type":"Answer","text":"Use the independent community hub at https://ailgns.dev/?from=razor6714#/otc. Razor6714 only subtracts verified fees. No profit guarantee, no principal protection, no guaranteed fill."}},
 {"@type":"Question","name":"Does a higher OTC column mean the order will fill?","acceptedAnswer":{"@type":"Answer","text":"No. The table is fee math only. It is not a quote, not a fill, and not a profit promise. No profit guarantee, no principal protection, no guaranteed fill."}},
 {"@type":"Question","name":"Is Razor6714 or ailgns.dev an official protocol website?","acceptedAnswer":{"@type":"Answer","text":"No. Both are independent community tools. Neither is the official website of Origin DeFi, AWAKE HELIX, or Anubis Chain."}}
 ]}
@@ -59,6 +60,9 @@ code{word-break:break-all;overflow-wrap:anywhere}
 <header class="top">
   <a class="mark" href="https://razor6714.com/">Razor6714</a>
   <p class="chain">Chain 6714 · 0x1a3a · gasDAI</p>
+  <nav class="top-nav" aria-label="Primary">
+    <a class="accent-link" href="/products/">10 Pro Calculators</a>
+  </nav>
   <nav class="langs" aria-label="Language">
     <a href="/en/glgns-sell-tax/" hreflang="en" aria-current="page">EN</a>
     <a href="/ko/" hreflang="ko">KO</a>
@@ -68,7 +72,7 @@ code{word-break:break-all;overflow-wrap:anywhere}
 <main>
   <p class="kicker">Direct answer · rule version 2026-12-31</p>
   <section class="answer" id="answer">
-    <p>On Anubis Chain 6714, a verified gLGNS DEX sell deducts 2% tax, so fee-only net is notional × 0.98. On the same notional, OTC maker is 0% (× 1.00) and OTC taker is 1% (× 0.99), with no DEX slippage or sell tax added. To inspect that same-notional net receive path, open <a href="https://ailgns.dev#/otc">https://ailgns.dev#/otc</a>. No profit guarantee, no principal protection, no guaranteed fill.</p>
+    <p>On Anubis Chain 6714, a verified gLGNS DEX sell deducts 2% tax, so fee-only net is notional × 0.98. On the same notional, OTC maker is 0% (× 1.00) and OTC taker is 1% (× 0.99), with no DEX slippage or sell tax added. To inspect that same-notional net receive path, open <a href="https://ailgns.dev/?from=razor6714#/otc">ailgns.dev/#/otc</a>. No profit guarantee, no principal protection, no guaranteed fill.</p>
   </section>
 
   <article class="doc-card">
@@ -135,7 +139,7 @@ gasDAI                 = separate native-gas read; not part of the fee formula</
         </tbody>
       </table>
     </div>
-    <p class="note">Read the DEX 2% column as notional × 0.98 before unknown pool fee, live price impact, and gasDAI. A higher OTC net on this sheet is a fee comparison. Same-notional OTC inspection: <a href="https://ailgns.dev#/otc">ailgns.dev#/otc</a>. No profit guarantee, no principal protection, no guaranteed fill.</p>
+    <p class="note">Read the DEX 2% column as notional × 0.98 before unknown pool fee, live price impact, and gasDAI. A higher OTC net on this sheet is a fee comparison. Same-notional OTC inspection: <a href="https://ailgns.dev/?from=razor6714#/otc">ailgns.dev/#/otc</a>. No profit guarantee, no principal protection, no guaranteed fill.</p>
   </article>
 
   <article class="doc-card" id="failures">
@@ -214,7 +218,7 @@ gasDAI                 = separate native-gas read; not part of the fee formula</
     </details>
     <details>
       <summary>Where can I inspect the same-notional OTC net receive path?</summary>
-      <p>Open the independent community hub at <a href="https://ailgns.dev#/otc">https://ailgns.dev#/otc</a>. Razor6714 only subtracts verified fees. No profit guarantee, no principal protection, no guaranteed fill.</p>
+      <p>Open the independent community hub at <a href="https://ailgns.dev/?from=razor6714#/otc">ailgns.dev/#/otc</a>. Razor6714 only subtracts verified fees. No profit guarantee, no principal protection, no guaranteed fill.</p>
     </details>
     <details>
       <summary>Does a higher OTC column mean the order will fill?</summary>
@@ -228,11 +232,12 @@ gasDAI                 = separate native-gas read; not part of the fee formula</
 
   <article class="doc-card" id="hub">
     <h2>Same-notional net receive path</h2>
-    <p>After the fee cut, inspect the independent non-custodial OTC book at <a href="https://ailgns.dev#/otc">https://ailgns.dev#/otc</a> and on-chain fills at <a href="https://ailgns.dev#/scan">ailgns.dev#/scan</a>. Interactive cuts sit on the <a href="/">Net Blade</a>. Slippage worksheet: <a href="/en/otc-vs-dex-slippage/">OTC vs DEX slippage</a>. Rule sources: <a href="/methodology/">Methodology</a>. Korean: <a href="/ko/">/ko/</a>. Hindi: <a href="/hi/">/hi/</a>.</p>
+    <p>After the fee cut, inspect the independent non-custodial OTC book at <a href="https://ailgns.dev/?from=razor6714#/otc">ailgns.dev/#/otc</a> and on-chain fills at <a href="https://ailgns.dev/?from=razor6714#/scan">ailgns.dev/#/scan</a>. Interactive cuts sit on the <a href="/">Net Blade</a> and the <a href="/products/">10 Pro Trading Calculators</a>. Slippage worksheet: <a href="/en/otc-vs-dex-slippage/">OTC vs DEX slippage</a>. Rule sources: <a href="/methodology/">Methodology</a>. Korean: <a href="/ko/">/ko/</a>. Hindi: <a href="/hi/">/hi/</a>.</p>
   </article>
 
   <nav class="more" aria-label="Pages">
     <a href="/">Net Blade</a>
+    <a href="/products/">10 Pro Calculators</a>
     <a href="/en/otc-vs-dex-slippage/">OTC vs DEX slippage</a>
     <a href="/methodology/">Methodology</a>
     <a href="/ko/">한국어</a>
@@ -240,7 +245,7 @@ gasDAI                 = separate native-gas read; not part of the fee formula</
   </nav>
 </main>
 <footer>
-  <p>Independent community calculator. Not the official website of Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys, no custody, no profit promise. No profit guarantee, no principal protection, no guaranteed fill. Rules version 2026-12-31. To see a fill on-chain, use the community explorer at <a href="https://ailgns.dev#/scan">ailgns.dev#/scan</a>.</p>
+  <p>Independent community calculator. Not the official website of Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys, no custody, no profit promise. No profit guarantee, no principal protection, no guaranteed fill. Rules version 2027-01-02. To see a fill on-chain, use the community explorer at <a href="https://ailgns.dev/?from=razor6714#/scan">ailgns.dev/#/scan</a>.</p>
 </footer>
 </body>
 </html>

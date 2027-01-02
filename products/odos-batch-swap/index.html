@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odos Multi-Token Batch Swap Net Proceeds Comparator | Razor6714</title>
+<meta name="description" content="Add 2 to 6 tokens in one basket to compare separate single swaps vs Odos-style atomic batch swap aggregation, total gas saved, routing slippage saved, and zero-tax OTC benchmark.">
+<link rel="canonical" href="https://razor6714.com/products/odos-batch-swap/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://razor6714.com/products/odos-batch-swap/">
+<meta property="og:title" content="Odos Multi-Token Batch Swap Net Proceeds Comparator | Razor6714">
+<meta property="og:description" content="Configure 2–6 token holdings to benchmark separate swaps vs atomic batch swap routing and 6-chain aggregated swaps.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Razor6714 Odos Multi-Token Batch Swap Comparator","url":"https://razor6714.com/products/odos-batch-swap/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read-only 2-to-6 token basket batch swap comparator measuring gas savings, multi-path slippage reduction, and sell-tax impact versus single-token swaps."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Razor6714","item":"https://razor6714.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://razor6714.com/products/"},{"@type":"ListItem","position":3,"name":"Odos Batch Swap Comparator","item":"https://razor6714.com/products/odos-batch-swap/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does a multi-token atomic batch swap save gas and slippage?","acceptedAnswer":{"@type":"Answer","text":"Batch routers merge 2 to 6 input tokens into one on-chain transaction, cutting repeated base transaction overhead while sharing intermediate liquidity hops to lower combined route slippage."}},{"@type":"Question","name":"Where can I access 6-chain aggregated swaps after auditing my token basket?","acceptedAnswer":{"@type":"Answer","text":"Explore multi-chain aggregated swap routing and spot markets on independent community hub https://ailgns.dev/?from=razor6714#/stocks."}}]}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="/">Razor6714</a>
+  <p class="chain">Chain 6714 · 10/10 · vs Odos</p>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="/">Net Blade</a>
+    <a class="accent-link" href="/products/" data-en="All 10 Tools" data-zh="全部10款工具">All 10 Tools</a>
+  </nav>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+  </nav>
+</header>
+<main data-calc="odos-batch-swap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="/">Razor6714</a><span>/</span><a href="/products/" data-en="Products" data-zh="产品中心">Products</a><span>/</span><span>Odos Batch Swap</span>
+  </nav>
+
+  <div class="hero-head">
+    <p class="kicker"><span class="bench-pill">BENCHMARK · ODOS (ODOS.XYZ)</span><span class="read-pill">2–6 TOKEN ATOMIC BASKET</span></p>
+    <h1 data-en="Multi-Token Batch Swap Net Proceeds Comparator" data-zh="Odos 多币种一键汇总闪兑净收益比价台">Multi-Token Batch Swap Net Proceeds Comparator</h1>
+    <p class="hero-sub" data-en="Build a 2–6 token basket with individual USD values, sell taxes, and estimated slippage to compare separate single swaps vs Odos-style atomic batch routing and 6-chain aggregated swaps." data-zh="自由添加 2–6 个代币持仓（支持自定义金额、卖出税与预估滑点），一键测算逐笔兑换 vs 多币汇总原子闪兑的 Gas 与滑点节省，直连六链聚合闪兑入口。">Build a 2–6 token basket with individual USD values, sell taxes, and estimated slippage to compare separate single swaps vs Odos-style atomic batch routing and 6-chain aggregated swaps.</p>
+  </div>
+
+  <section class="answer" id="answer">
+    <p data-en="Position-Zero Answer: Consolidating a 3-token basket ($20,000 across gLGNS, LGNS, and AiLGNS) via an atomic batch swap avoids repeated base gas and trims routing slippage, yet still triggers any token DEX sell tax (e.g., 2% on gLGNS). Separating tax-bearing legs into 0% Maker OTC maximizes total portfolio net." data-zh="位置零直答：将 3 个代币持仓（共 $20,000 的 gLGNS / LGNS / AiLGNS）打包为一笔原子汇总闪兑，可省去重复交易 Gas 并压缩跨路径滑点，但带卖出税币种（如 gLGNS 2%）仍会在 DEX 扣税——将带税大额仓位分流至非托管 OTC 可进一步扩大净到手。">Position-Zero Answer: Consolidating a 3-token basket ($20,000 across gLGNS, LGNS, and AiLGNS) via an atomic batch swap avoids repeated base gas and trims routing slippage, yet still triggers any token DEX sell tax (e.g., 2% on gLGNS). Separating tax-bearing legs into 0% Maker OTC maximizes total portfolio net.</p>
+  </section>
+
+  <section class="calc-shell" aria-label="Odos batch swap comparator">
+    <div class="calc-head">
+      <h2 data-en="2–6 Token Basket Consolidation Desk" data-zh="2–6 币种持仓汇总闪兑比价台">2–6 Token Basket Consolidation Desk</h2>
+      <div class="calc-actions">
+        <button type="button" id="btn-add-tok" data-en="+ Add Token (max 6)" data-zh="+ 添加币种 (最多6个)">+ Add Token (max 6)</button>
+        <button type="button" id="btn-copy" data-en="Copy Report" data-zh="复制测算结果">Copy Report</button>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <h3 data-en="1. Input Basket (2–6 Tokens)" data-zh="1. 输入待汇总币种 (2–6 个)">1. Input Basket (2–6 Tokens)</h3>
+        <div class="basket-head">
+          <span>Token</span>
+          <span>USD Value</span>
+          <span>Tax %</span>
+          <span>Slip %</span>
+          <span></span>
+        </div>
+        <div class="basket-list" id="basket-list"></div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="in-target"><span data-en="Target Asset" data-zh="汇总目标资产">Target Asset</span></label>
+            <select id="in-target">
+              <option value="DAI" selected>DAI (gasDAI)</option>
+              <option value="USDC">USDC</option>
+              <option value="USDT">USDT</option>
+              <option value="AiLGNS">AiLGNS</option>
+              <option value="ETH">ETH</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="in-lpfee"><span data-en="Avg LP Fee (%)" data-zh="平均 LP 费 (%)">Avg LP Fee (%)</span></label>
+            <input id="in-lpfee" type="number" min="0" max="3" step="0.05" value="0.25">
+          </div>
+          <div class="field">
+            <label for="in-gas-single"><span data-en="Gas per Single Swap ($)" data-zh="单笔兑换 Gas ($)">Gas per Single Swap ($)</span></label>
+            <input id="in-gas-single" type="number" min="0" step="0.1" value="0.80">
+          </div>
+          <div class="field">
+            <label for="in-gas-batch"><span data-en="Atomic Batch Gas ($)" data-zh="一键汇总总 Gas ($)">Atomic Batch Gas ($)</span></label>
+            <input id="in-gas-batch" type="number" min="0" step="0.1" value="1.10">
+          </div>
+          <div class="field full">
+            <label for="in-eff"><span data-en="Batch Multi-Hop Slippage Savings" data-zh="聚合多路径滑点压缩率">Batch Multi-Hop Slippage Savings</span><span class="fval" id="val-eff">22%</span></label>
+            <input id="in-eff" type="range" min="0" max="60" step="2" value="22">
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 data-en="2. Consolidated Net Proceeds" data-zh="2. 汇总后净到手比价">2. Consolidated Net Proceeds</h3>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <span class="kpi-label" data-en="Basket Gross Value" data-zh="持仓总名义价值">Basket Gross Value</span>
+            <span class="kpi-val" id="out-basket-total">—</span>
+            <span class="kpi-sub" id="out-basket-cnt">—</span>
+          </div>
+          <div class="kpi danger">
+            <span class="kpi-label" data-en="Separate Swaps Net" data-zh="逐个单独兑换实收">Separate Swaps Net</span>
+            <span class="kpi-val" id="out-sep-net">—</span>
+            <span class="kpi-sub" data-en="Multiple txs · full slippage" data-zh="多次签名 · 重复 Gas">Multiple txs · full slippage</span>
+          </div>
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="Atomic Batch Swap Net" data-zh="一键汇总闪兑实收">Atomic Batch Swap Net</span>
+            <span class="kpi-val" id="out-batch-net">—</span>
+            <span class="kpi-sub">vs separate: <span id="out-batch-save">—</span></span>
+          </div>
+          <div class="kpi highlight">
+            <span class="kpi-label" data-en="Zero-Tax OTC Reference" data-zh="无税无滑点 OTC 参考">Zero-Tax OTC Reference</span>
+            <span class="kpi-val" id="out-otc-net">—</span>
+            <span class="kpi-sub" data-en="0% Maker benchmark" data-zh="0% Maker 理论上限">0% Maker benchmark</span>
+          </div>
+        </div>
+
+        <div class="bars" id="bars-odos"></div>
+
+        <ul class="breakdown">
+          <li><span data-en="Gas Saved by Batching" data-zh="合并交易节省 Gas">Gas Saved by Batching</span><b class="pos" id="bd-gas-save">—</b></li>
+          <li><span data-en="Multi-Hop Slippage Saved" data-zh="聚合多路径节省滑点">Multi-Hop Slippage Saved</span><b class="pos" id="bd-slip-save">—</b></li>
+          <li><span data-en="Remaining Token Sell Tax" data-zh="残余代币卖出税损耗">Remaining Token Sell Tax</span><b class="neg" id="bd-tax-total">—</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="cta-copy">
+      <h2 data-en="Execute 6-Chain Aggregated Swaps &amp; Portfolio Rebalancing on AiLGNS" data-zh="一键调仓换 U？直达 AiLGNS 六链聚合闪兑与资产入口">Execute 6-Chain Aggregated Swaps &amp; Portfolio Rebalancing on AiLGNS</h2>
+      <p data-en="Compare multi-chain swap routes and spot assets on ailgns.dev, or route tax-bearing Anubis tokens directly through 0% Maker OTC." data-zh="前往 ailgns.dev 体验六链聚合闪兑与多资产交易，同时可将 Anubis 带税大额代币无缝分流至 0% Maker OTC。">Compare multi-chain swap routes and spot assets on ailgns.dev, or route tax-bearing Anubis tokens directly through 0% Maker OTC.</p>
+      <p class="cta-disc">Independent community hub · Non-custodial · Never asks for private keys.</p>
+    </div>
+    <a class="cta-btn" href="https://ailgns.dev/?from=razor6714#/stocks" data-en="Open 6-Chain Swap Hub →" data-zh="前往六链聚合闪兑 →">Open 6-Chain Swap Hub →</a>
+  </section>
+
+  <article class="doc-card">
+    <h2 data-en="Basket Net Accounting Formula" data-zh="多币汇总净收益公式">Basket Net Accounting Formula</h2>
+    <pre class="formula-box">Separate_Net = Σ [Val_i − LP_i − Slip_i − Tax_i] − (M × Gas_Single)
+Batch_Net    = Σ [Val_i − LP_i − Slip_i × (1 − Eff_Gain) − Tax_i] − Gas_Batch
+Batch_Edge   = Batch_Net − Separate_Net</pre>
+  </article>
+
+  <article class="doc-card faq">
+    <h2 data-en="Frequently Asked Questions" data-zh="常见问题 FAQ">Frequently Asked Questions</h2>
+    <details>
+      <summary data-en="Does batching eliminate token sell taxes like gLGNS 2%?" data-zh="一键汇总闪兑能免掉 gLGNS 2% 卖出税吗？">Does batching eliminate token sell taxes like gLGNS 2%?</summary>
+      <p>No. Batch routers still execute through AMM liquidity pools, so contract-level DEX sell taxes still fire on the taxed leg. Use non-custodial OTC (<a href="https://ailgns.dev/?from=razor6714#/otc">ailgns.dev/#/otc</a>) for taxed assets.</p>
+    </details>
+    <details>
+      <summary data-en="How many tokens can I benchmark in this basket?" data-zh="最多可以同时测算几个币种？">How many tokens can I benchmark in this basket?</summary>
+      <p>You can dynamically add or remove between 2 and 6 tokens and edit every symbol, USD notional, sell tax %, and estimated slippage % in real time.</p>
+    </details>
+  </article>
+
+  <nav class="more" aria-label="Related calculators">
+    <a href="/products/">← All 10 Calculators</a>
+    <a href="/products/jupiter-dca/">03 · Jupiter DCA Simulator</a>
+    <a href="/products/1inch-slippage/">01 · 1inch Slippage Blade</a>
+    <a href="/products/matcha-hidden-tax/">07 · Matcha Hidden Tax Waterfall</a>
+  </nav>
+</main>
+<footer>
+  <p>Razor6714 · Independent read-only tool. Not affiliated with Odos, Origin DeFi, AWAKE HELIX, or Anubis Chain. No keys · No custody · Explorer: <a href="https://ailgns.dev/?from=razor6714#/scan">ailgns.dev/#/scan</a>.</p>
+</footer>
+<script src="/products/products-core.js" defer></script>
+<script src="/products/calculators.js" defer></script>
+</body>
+</html>
